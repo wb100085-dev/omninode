@@ -1,0 +1,10 @@
+# Vercel CLI 배포 시 올리지 않을 것 (내부 자료·로컬 설정)
+참고문서/
+참고문서/
+.claude/
+.vercel/
+.DS_Store
+**/.DS_Store
+Icon?
+.env
+.env.*
