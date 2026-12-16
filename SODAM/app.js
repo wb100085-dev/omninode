@@ -199,6 +199,6 @@ window.addEventListener('beforeunload', e => { if (page >= 0 && !finished && Obj
 async function boot() {
   if (!window.SURVEY_BOOT) window.SURVEY_BOOT = { survey: await (await fetch('survey.json')).json() };
   landing();
-  if (window.SURVEY_API_ENDPOINT) { preview = true; callServer('getSurveyBoot').then(b => { preview = b.preview === true; }).catch(() => {}).finally(() => { if (busy || finished) return; if (page < 0) landing(); else if (major() === 'review') render(); }); }
+  if (window.SURVEY_API_ENDPOINT) { preview = true; callServer('getSurveyBoot').then(b => { preview = b.preview === true; }).catch(() => { preview = false; /* 확인에 실패하면 제출할 때 서버가 접수 여부를 판단합니다. */ }).finally(() => { if (busy || finished) return; if (page < 0) landing(); else if (major() === 'review') render(); }); }
 }
 boot().catch(e => { $('#main').innerHTML = `<div class="main-error"><h1>설문을 불러오지 못했습니다.</h1><p>${esc(e.message)}</p><button class="btn" id="reloadSurvey">다시 불러오기</button></div>`; });
