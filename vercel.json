@@ -165,6 +165,36 @@
       "source": "/nuami-FGI",
       "destination": "/NUAMI-FGI/",
       "permanent": false
+    },
+    {
+      "source": "/sodam/",
+      "destination": "/SODAM/",
+      "permanent": false
+    },
+    {
+      "source": "/sodam/:path*",
+      "destination": "/SODAM/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/sodam",
+      "destination": "/SODAM/",
+      "permanent": false
+    },
+    {
+      "source": "/Sodam/",
+      "destination": "/SODAM/",
+      "permanent": false
+    },
+    {
+      "source": "/Sodam/:path*",
+      "destination": "/SODAM/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/Sodam",
+      "destination": "/SODAM/",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -191,6 +221,14 @@
     {
       "source": "/NUAMI-FGI/",
       "destination": "/NUAMI-FGI/index.html"
+    },
+    {
+      "source": "/SODAM",
+      "destination": "/SODAM/index.html"
+    },
+    {
+      "source": "/SODAM/",
+      "destination": "/SODAM/index.html"
     }
   ],
   "headers": [
@@ -444,6 +482,98 @@
           "value": "private, no-store"
         }
       ]
+    },
+    {
+      "source": "/SODAM",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/SODAM/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/SODAM/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/api/sodam-survey",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
     }
   ],
   "functions": {
@@ -454,6 +584,9 @@
       "maxDuration": 60
     },
     "api/nuami-fgi.mjs": {
+      "maxDuration": 60
+    },
+    "api/sodam-survey.mjs": {
       "maxDuration": 60
     }
   }
