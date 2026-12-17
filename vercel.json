@@ -92,6 +92,21 @@
       "permanent": false
     },
     {
+      "source": "/nuami-FGI/consent/",
+      "destination": "/NUAMI-FGI/consent/",
+      "permanent": false
+    },
+    {
+      "source": "/NUAMI-fgi/consent/",
+      "destination": "/NUAMI-FGI/consent/",
+      "permanent": false
+    },
+    {
+      "source": "/nuami-fgi/consent/",
+      "destination": "/NUAMI-FGI/consent/",
+      "permanent": false
+    },
+    {
       "source": "/nuami-fgi/",
       "destination": "/NUAMI-FGI/",
       "permanent": false
@@ -222,6 +237,14 @@
     {
       "source": "/NUAMI-FGI",
       "destination": "/NUAMI-FGI/index.html"
+    },
+    {
+      "source": "/NUAMI-FGI/consent/",
+      "destination": "/NUAMI-FGI/consent/index.html"
+    },
+    {
+      "source": "/NUAMI-FGI/consent",
+      "destination": "/NUAMI-FGI/consent/index.html"
     },
     {
       "source": "/NUAMI-FGI/",
@@ -505,6 +528,27 @@
       ]
     },
     {
+      "source": "/api/nuami-fgi-consent",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
+    },
+    {
       "source": "/SODAM",
       "headers": [
         {
@@ -639,6 +683,9 @@
         "icn1"
       ],
       "includeFiles": "{supabase-config.js,server/blog/sitemap-pages.xml}"
+    },
+    "api/nuami-fgi-consent.mjs": {
+      "maxDuration": 60
     }
   }
 }
