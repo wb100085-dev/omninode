@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<!--blog:head-->
+<!-- 이 파일은 두 곳에서 쓰인다.
+     1) 공개 글 /blog/<id> 의 서식: api/blog-post.mjs 가 blog:head·hero·content·nav·script 표시 사이를 채워 내려준다.
+     2) 관리자의 비공개 글 미리보기: /blog-preview.html?id=…&preview=1 (아래 blog:script 가 브라우저에서 렌더)
+     표시 주석(blog:…)을 지우면 공개 글 페이지가 500 이 된다. -->
+<title>비공개 미리보기 | OMNINODE Blog</title>
+<meta name="robots" content="noindex, nofollow" />
+<!--/blog:head-->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css" />
+<script src="/blog-render.js"></script>
+<style>
+/* 블로그 글 본문 폭: 화면 크기에 따라 가변(최대 1280px) */
+.post-hero .wrap,.post-body .wrap{max-width:1344px;}
+.post-content-wrap{max-width:min(1280px,100%);}
+@media(max-width:640px){
+  .post-body{padding:48px 0 72px;}
+  .post-body .wrap{padding:0 16px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<div class="scroll-prog" id="scrollProg"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">
+      <img src="/images/omninode.png" class="logo" alt="OMNINODE" />
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="/#ss-why">ABOUT</a>
+      <a href="/#ss-what">WHAT WE DO</a>
+      <a href="/#ss-tech">TECHNOLOGY</a>
+      <a href="/#ss-vision">VISION</a>
+      <a href="https://www.socialtwin.site/" target="_blank" rel="noopener">SERVICE</a>
+      <a href="/blog.html" class="active">BLOG</a>
+      <a href="/#ss-footer">CONTACT</a>
+    </div>
+    <div class="nav-cta">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <button class="icon-btn mob-btn" id="hamburger" aria-label="메뉴">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a class="btn btn-primary" href="/#ss-footer">문의하기 <span class="arrow">→</span></a>
+      <!-- 언어 전환 — 상단 맨 오른쪽. 영문 페이지는 /en/ 아래 -->
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <a href="#" class="active" lang="ko" aria-current="page">Korean</a>
+        <a href="/en/" lang="en" hreflang="en">English</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="mob-drawer" id="mobDrawer">
+  <a href="/#ss-why">ABOUT</a>
+  <a href="/#ss-what">WHAT WE DO</a>
+  <a href="/#ss-tech">TECHNOLOGY</a>
+  <a href="/#ss-vision">VISION</a>
+  <a href="https://www.socialtwin.site/" target="_blank" rel="noopener">SERVICE</a>
+  <a href="/blog.html">BLOG</a>
+  <a href="/#ss-footer" class="mob-cta-link">문의하기 →</a>
+</div>
+
+<div class="kbd-hint" id="kbdHint"><kbd>T</kbd> 테마 전환</div>
+
+<!-- ── Post Hero ── -->
+<section class="post-hero" id="postHero">
+  <div class="wrap post-hero-inner">
+    <a href="/blog.html" class="post-back">Back to Blog</a>
+    <div id="postHeroContent"><!--blog:hero--><!--/blog:hero--></div>
+  </div>
+</section>
+
+<!-- ── Post Body ── -->
+<section class="post-body">
+  <div class="wrap">
+    <div class="post-content-wrap">
+      <div class="post-content" id="postContent"><!--blog:content--><!--/blog:content--></div>
+      <!--blog:frame--><!--/blog:frame-->
+    </div>
+  </div>
+</section>
+
+<!-- ── Post Nav ── -->
+<section class="post-nav">
+  <div class="wrap">
+    <div class="post-nav-inner" id="postNav"><!--blog:nav--><!--/blog:nav--></div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<div class="post-footer-wrap">
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <div>
+          <a class="brand" href="/">
+            <img src="/images/omninode.png" class="logo" alt="OMNINODE" />
+          </a>
+          <p class="desc">인간의 선택, 시장의 반응, 사회의 수용성을 AI로 탐구하는 미래 리서치 기업.</p>
+          <p class="biz-info">
+            <span class="biz-k">상호</span><span class="biz-v">주식회사 옴니노드</span><br/><span class="biz-k">대표자</span><span class="biz-v">황영순</span><br/>
+            <span class="biz-k">사업자등록번호</span><span class="biz-v">366-86-04216</span><br/>
+              <span class="biz-k">사업장 소재지</span><span class="biz-v">(본사) 대구광역시 북구 호암로 51, 4층 AX창업오피스<br/>(연구소) 대구광역시 남구 명덕로 104 동서문화관 410호</span><br/>
+            T. 010-9969-0406<br/>
+            E. hys@omninode.kr / cwb@omninode.kr
+          </p>
+        </div>
+        <div>
+          <h5>NAVIGATE</h5>
+          <ul>
+            <li><a href="/blog.html">← 블로그 목록</a></li>
+            <li><a href="/">홈으로</a></li>
+            <li><a href="/#ss-footer">문의하기</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>COMPANY</h5>
+          <ul>
+            <li><a href="/#ss-why">Why OmniNode</a></li>
+            <li><a href="/#ss-what">What We Do</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>RESOURCES</h5>
+          <ul>
+            <li><a href="/business-info.html">사업자정보</a></li>
+            <li><a href="/privacy.html">개인정보 처리방침</a></li>
+            <li><a href="/terms.html">이용약관</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 OMNINODE Inc. All rights reserved.</div>
+        <div>Made with statistical rigor in Seoul.</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="/main.js"></script>
+<script>
+// ── Mobile menu ──────────────────────────────
+(function(){
+  const btn = document.getElementById('hamburger');
+  const drawer = document.getElementById('mobDrawer');
+  if(!btn||!drawer) return;
+  btn.addEventListener('click', ()=> drawer.classList.toggle('open'));
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=> drawer.classList.remove('open')));
+  document.addEventListener('click', e=>{
+    if(!drawer.contains(e.target)&&!btn.contains(e.target)) drawer.classList.remove('open');
+  });
+})();
+
+</script>
+
+<!--blog:script-->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/supabase-config.js"></script>
+<script>
+// ── 관리자 전용: 비공개 글 미리보기 ─────────────
+// 비공개 글은 DB 권한상 관리자 로그인 상태에서만 조회된다. 공개 글은 /blog/<id> 를 쓴다.
+async function init(){
+  const id = new URLSearchParams(window.location.search).get('id');
+  const heroEl = document.getElementById('postHeroContent');
+  const { data } = await window.getSupabaseClient().from('blog_posts').select('*').eq('id', id||'').maybeSingle();
+
+  if(!data){
+    heroEl.innerHTML=`
+      <h1 style="color:#fff;font-size:2rem;margin-bottom:16px;">포스트를 찾을 수 없습니다</h1>
+      <a href="/blog.html" style="color:var(--orange-soft);">← 블로그 목록으로 돌아가기</a>`;
+    return;
+  }
+  const post = window.postFromDB(data);
+  if(post.published){ window.location.replace('/blog/'+encodeURIComponent(post.id)); return; }
+
+  const tags=(post.tags||[]).map(t=>`<span class="post-tag">${t.toUpperCase()}</span>`).join('');
+  heroEl.innerHTML=`
+    <div style="display:inline-block;padding:6px 14px;border-radius:20px;background:rgba(239,68,68,0.18);color:#fecaca;font-size:12px;font-weight:700;margin-bottom:14px;">🔒 비공개 미리보기 (관리자 전용)</div>
+    <div class="post-tags">${tags}</div>
+    <h1 class="post-title">${post.title}</h1>
+    <div class="post-meta">
+      <span>${BlogRender.formatDate(post.date)}</span>
+      ${post.author?`<span class="post-meta-sep">·</span><span>${post.author}</span>`:''}
+    </div>`;
+
+  const contentEl = document.getElementById('postContent');
+  if(post.contentType==='html') BlogRender.mountHtmlPost(contentEl, post.content);
+  else contentEl.innerHTML = BlogRender.parseMarkdown(post.content);
+}
+
+init();
+</script>
+<!--/blog:script-->
+</body>
+</html>

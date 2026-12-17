@@ -759,7 +759,7 @@ document.querySelectorAll('.vision-card').forEach(card=>{
     if(!posts.length) return;
     list.innerHTML = posts.map(p=>{
       const tag=(p.tags||[])[0]||'';
-      return `<a class="blog-popup-item" href="blog-post.html?id=${encodeURIComponent(p.id)}">
+      return `<a class="blog-popup-item" href="/blog/${encodeURIComponent(p.id)}">
         ${tag?`<span class="blog-popup-item-tag">${tag.toUpperCase()}</span>`:''}
         <div class="blog-popup-item-title">${p.title}</div>
         <div class="blog-popup-item-meta">${formatDate(p.date)}${p.author?' · '+p.author:''}</div>

@@ -243,13 +243,6 @@ async function isAuthed(){
     return !!(data && data.session);
   } catch(e){ return false; }
 }
-// 다른 페이지(blog-post.html)의 미리보기 통과용 마커 호환 유지
-function setPreviewMarker(on){
-  try {
-    if(on) localStorage.setItem('blog_admin_preview_until', String(Date.now() + 8*60*60*1000));
-    else   localStorage.removeItem('blog_admin_preview_until');
-  } catch(e){}
-}
 
 function showGate(){
   document.getElementById('adminGate').style.display='flex';
@@ -279,7 +272,6 @@ async function tryLogin(){
       password: input
     });
     if(error) throw error;
-    setPreviewMarker(true);
     await showDashboard();
   } catch(e){
     console.warn('login 실패:', e);
@@ -293,7 +285,6 @@ async function tryLogin(){
 
 document.getElementById('logoutBtn').addEventListener('click', async ()=>{
   try { await window.getSupabaseClient().auth.signOut(); } catch(e){}
-  setPreviewMarker(false);
   showGate();
 });
 
@@ -518,7 +509,7 @@ function renderPostList(posts){
         </div>
       </div>
       <div class="admin-post-actions">
-        <a href="blog-post.html?id=${encodeURIComponent(post.id)}${isPublished?'':'&preview=1'}" target="_blank" class="a-btn a-btn-ghost a-btn-sm" title="미리보기">👁</a>
+        <a href="${isPublished?`/blog/${encodeURIComponent(post.id)}`:`/blog-preview.html?id=${encodeURIComponent(post.id)}&preview=1`}" target="_blank" class="a-btn a-btn-ghost a-btn-sm" title="미리보기">👁</a>
         <button class="a-btn a-btn-ghost a-btn-sm" onclick="togglePublished('${post.id}')" title="공개/비공개 전환">${toggleLabel}</button>
         <button class="a-btn a-btn-ghost a-btn-sm" onclick="editPost('${post.id}')">수정</button>
         <button class="a-btn a-btn-danger a-btn-sm" onclick="deletePost('${post.id}')">삭제</button>

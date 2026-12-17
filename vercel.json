@@ -195,6 +195,11 @@
       "source": "/Sodam",
       "destination": "/SODAM/",
       "permanent": false
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -229,6 +234,22 @@
     {
       "source": "/SODAM/",
       "destination": "/SODAM/index.html"
+    },
+    {
+      "source": "/blog/:id",
+      "destination": "/api/blog-post?id=:id"
+    },
+    {
+      "source": "/blog/:id/image/:n",
+      "destination": "/api/blog-image?id=:id&n=:n"
+    },
+    {
+      "source": "/blog-post.html",
+      "destination": "/api/blog-post?legacy=1"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
     }
   ],
   "headers": [
@@ -597,6 +618,27 @@
       "regions": [
         "icn1"
       ]
+    },
+    "api/blog-post.mjs": {
+      "maxDuration": 30,
+      "regions": [
+        "icn1"
+      ],
+      "includeFiles": "{blog-preview.html,supabase-config.js}"
+    },
+    "api/blog-image.mjs": {
+      "maxDuration": 30,
+      "regions": [
+        "icn1"
+      ],
+      "includeFiles": "supabase-config.js"
+    },
+    "api/sitemap.mjs": {
+      "maxDuration": 30,
+      "regions": [
+        "icn1"
+      ],
+      "includeFiles": "{supabase-config.js,server/blog/sitemap-pages.xml}"
     }
   }
 }

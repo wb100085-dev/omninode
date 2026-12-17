@@ -255,7 +255,7 @@ function appendCards(container, posts){
     const div = document.createElement('div');
     div.className = 'blog-card reveal';
     div.innerHTML = buildCard(post);
-    div.addEventListener('click', ()=>{ window.location.href=`blog-post.html?id=${encodeURIComponent(post.id)}`; });
+    div.addEventListener('click', ()=>{ window.location.href=`/blog/${encodeURIComponent(post.id)}`; });
     container.appendChild(div);
   });
 }
@@ -310,7 +310,7 @@ function buildFeaturedCard(post){
     ? `<img src="${post.imageUrl}" alt="${post.title}" />`
     : `<span class="blog-featured-img-placeholder">BLOG</span>`;
   return `
-    <a class="blog-featured" href="blog-post.html?id=${encodeURIComponent(post.id)}">
+    <a class="blog-featured" href="/blog/${encodeURIComponent(post.id)}">
       <div class="blog-featured-img">${img}</div>
       <div class="blog-featured-body">
         <div>
@@ -337,7 +337,7 @@ function buildCard(post){
     <div class="blog-card-img">${img}</div>
     <div class="blog-card-body">
       ${tag?`<span class="blog-card-tag">${tag.toUpperCase()}</span>`:''}
-      <h3 class="blog-card-title">${post.title}</h3>
+      <h3 class="blog-card-title"><a href="/blog/${encodeURIComponent(post.id)}" style="color:inherit;text-decoration:none;">${post.title}</a></h3>
       <p class="blog-card-excerpt">${post.excerpt}</p>
       <div class="blog-card-meta">
         <span>${formatDate(post.date)}</span>
