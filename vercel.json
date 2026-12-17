@@ -576,6 +576,12 @@
       ]
     }
   ],
+  "crons": [
+    {
+      "path": "/api/sodam-survey",
+      "schedule": "0 0 * * *"
+    }
+  ],
   "functions": {
     "api/gbtp-survey.mjs": {
       "maxDuration": 60
