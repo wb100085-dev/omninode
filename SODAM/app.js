@@ -16,10 +16,11 @@ function callServer(method, payload) {
       return data;
     });
 }
-const pages = () => [...majorSections(survey), 'review'];
+const pages = () => majorSections(survey);
 const major = () => pages()[page];
+const isLast = () => page === pages().length - 1;
 const sectionOf = m => survey.sections.find(s => s.major === m);
-const titleOf = m => m === 'review' ? '응답 확인' : m === 'intro' ? '조사 안내 및 동의' : sectionOf(m).title;
+const titleOf = m => m === 'intro' ? '조사 안내 및 동의' : sectionOf(m).title;
 function codeOf(q) { const t = q.baseTitle || q.title, m = t.match(/^문([\d-]+)\.\s*/); return m ? { code: '문' + m[1], label: t.slice(m[0].length) } : { code: '', label: t }; }
 // 참여한 프로그램마다 묻는 문항은 프로그램 이름을 단 묶음으로 나눠 그립니다.
 function byProgram(list, draw) {
@@ -66,32 +67,16 @@ function landing() {
   survey = window.SURVEY_BOOT.survey; page = -1; $('#home').hidden = true; $('#agency').textContent = survey.agency;
   $('#main').innerHTML = `<section class="landing"><div class="landing-hero"><div><p class="pill">소담스퀘어 경북</p><h1>2026년 지원사업<br>만족도 및 수요조사</h1><p class="lead">참여하신 프로그램은 어떠셨는지,<br>2027년에는 어떤 지원이 필요한지 들려주세요.</p><button class="btn primary start-btn" id="startSurvey">설문 시작하기 <span aria-hidden="true">→</span></button></div><img class="hero-photo" src="${asset('mascot.webp')}" alt="확성기를 든 소담스퀘어 경북 캐릭터 소담트레이너" width="803" height="803"></div><dl class="facts">${survey.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>문의</dt><dd>${contactLine()}</dd></div></dl>${preview ? '<div class="preview-note">미리보기 화면입니다. 응답은 저장되지 않습니다.</div>' : ''}</section>`;
 }
-function answerText(q) {
-  const v = answers[q.id];
-  if (q.type === 'grid') return q.rows.map((r, k) => `${esc(r)}: <strong>${esc(v[k] || '-')}</strong>`).join('<br>');
-  if (q.type === 'checkbox') return [...(v || []), ...(otherOn(q, answers) ? ['기타: ' + answers[q.id + '__other']] : [])].map(esc).join('<br>');
-  return esc((otherOn(q, answers) ? '기타: ' : '') + v).replace(/\n/g, '<br>');
-}
-function reviewBody() {
-  return '<div class="section-body">' + majorSections(survey).filter(m => m !== 'intro').map((m, i) => {
-    const lines = byProgram(visibleQuestions(survey, m, answers).filter(q => !isEmpty(answers[q.id]) || otherOn(q, answers)), q => {
-      const { code, label } = codeOf(q);
-      return `<dl class="review-line"><dt>${esc(code ? code + (q.rank ? ' ' + label.slice(-3) : '') : label)}</dt><dd>${answerText(q)}</dd></dl>`;
-    });
-    return `<div class="review-group"><div class="review-top"><h2>${i + 1}. ${esc(titleOf(m))}</h2><button class="text-btn" data-edit="${i + 1}" ${busy ? 'disabled' : ''}>수정</button></div><div class="review-lines">${lines}</div></div>`;
-  }).join('') + '</div>';
-}
 function render() {
   if (page < 0) return landing();
-  const m = major(), all = pages(), inner = m !== 'intro' && m !== 'review'; $('#home').hidden = false;
+  const m = major(), all = pages(), last = isLast(); $('#home').hidden = false;
   const steps = all.map((s, i) => `<li class="step ${i === page ? 'active' : i < page ? 'done' : ''}" ${i === page ? 'aria-current="step"' : ''}><button class="step-link" data-goto="${i}" ${busy ? 'disabled' : ''} aria-label="${esc(titleOf(s))} 화면으로 이동"><span class="step-number">${i < page ? '✓' : i + 1}</span><span class="step-name">${esc(titleOf(s))}</span></button></li>`).join('');
   const questions = () => byProgram(visibleQuestions(survey, m, answers), renderQuestion);
-  const content = m === 'review' ? reviewBody()
-    : m === 'intro' ? `<div class="section-body"><div class="question intro-text">${paragraphs(survey.description)}<div class="privacy"><h2>${esc(sectionOf(m).title)}</h2>${paragraphs(sectionOf(m).help, true)}</div></div>${questions()}</div>`
+  const content = m === 'intro' ? `<div class="section-body"><div class="question intro-text">${paragraphs(survey.description)}<div class="privacy"><h2>${esc(sectionOf(m).title)}</h2>${paragraphs(sectionOf(m).help, true)}</div></div>${questions()}</div>`
       : `<div class="section-body">${questions()}</div>`;
-  const help = m === 'review' ? '응답 내용을 확인하신 뒤 제출해 주십시오. 제출한 뒤에는 수정할 수 없습니다.' : inner ? sectionOf(m).help : '';
+  const help = m === 'intro' ? '' : sectionOf(m).help;
   const pct = Math.round((page + 1) / all.length * 100);
-  $('#main').innerHTML = `<div class="survey-shell"><aside class="sidebar"><ol class="steps">${steps}</ol><p class="sidebar-note">입력한 내용은 제출하기 전까지 이 창에만 남아 있습니다.<br><br>문의 ${contactLine()}<br><a href="mailto:${esc(survey.contact.email)}">${esc(survey.contact.email)}</a></p></aside><section class="panel"><div class="progress" role="progressbar" aria-label="설문 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div><div class="section-head"><h1>${esc(titleOf(m))}</h1>${help ? paragraphs(help, true) : ''}</div>${errors.length ? `<div class="validation-summary" role="alert">답하지 않았거나 확인이 필요한 문항이 ${errors.length}개 있습니다.</div>` : ''}${content}${notice ? `<div class="validation-summary" role="alert">${esc(notice)}</div>` : ''}${preview && m === 'review' ? '<div class="preview-note">미리보기에서는 제출해도 응답이 저장되지 않습니다.</div>' : ''}<div class="navigation"><button class="btn" id="previous" ${busy ? 'disabled' : ''}>${page ? '이전' : '처음 화면'}</button><button class="btn primary" id="next" ${busy ? 'disabled' : ''}>${busy ? '제출 중…' : m === 'review' ? (preview ? '미리보기 마치기' : '응답 제출하기') : '다음'}</button></div></section></div>`;
+  $('#main').innerHTML = `<div class="survey-shell"><aside class="sidebar"><ol class="steps">${steps}</ol><p class="sidebar-note">입력한 내용은 제출하기 전까지 이 창에만 남아 있습니다.<br><br>문의 ${contactLine()}<br><a href="mailto:${esc(survey.contact.email)}">${esc(survey.contact.email)}</a></p></aside><section class="panel"><div class="progress" role="progressbar" aria-label="설문 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div><div class="section-head"><h1>${esc(titleOf(m))}</h1>${help ? paragraphs(help, true) : ''}</div>${errors.length ? `<div class="validation-summary" role="alert">답하지 않았거나 확인이 필요한 문항이 ${errors.length}개 있습니다.</div>` : ''}${content}${notice ? `<div class="validation-summary" role="alert">${esc(notice)}</div>` : ''}${last ? (preview ? '<div class="preview-note">미리보기에서는 제출해도 응답이 저장되지 않습니다.</div>' : '<p class="submit-note">제출한 뒤에는 수정할 수 없습니다.</p>') : ''}<div class="navigation"><button class="btn" id="previous" ${busy ? 'disabled' : ''}>${page ? '이전' : '처음 화면'}</button><button class="btn primary" id="next" ${busy ? 'disabled' : ''}>${busy ? '제출 중…' : last ? (preview ? '미리보기 마치기' : '응답 제출하기') : '다음'}</button></div></section></div>`;
 }
 // crypto.randomUUID 가 없는 구형 브라우저에서도 같은 형식의 번호를 만듭니다.
 function newId() { const h = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); return [h.slice(0, 8), h.slice(8, 12), h.slice(12, 16), h.slice(16, 20), h.slice(20)].join('-'); }
@@ -150,20 +135,27 @@ function result(title, text, code) {
 }
 const receiptOf = id => 'SD-' + id.slice(14, 22).toUpperCase();
 function showErrors() { render(); document.getElementById(errors[0].id)?.scrollIntoView({ block: 'center' }); }
+// 앞에서부터 n개 화면을 검사합니다. 빠진 답이 있으면 그 화면으로 옮기고 false 를 돌려줍니다.
+function passed(n) {
+  for (let j = 0; j < n; j++) {
+    const m = pages()[j], errs = validateSection(survey, m, answers);
+    if (errs.length) { errors = errs; move(j); showErrors(); return false; }
+    if (m === 'intro' && answers.consent !== CONSENT_YES) { result(...DECLINED); return false; }
+  }
+  return true;
+}
 // 앞 화면은 바로, 뒤 화면은 그 앞 화면을 모두 바르게 작성했을 때만 이동합니다.
 function goTo(target) {
   if (target === page || target < 0 || target >= pages().length) return;
   notice = '';
-  for (let j = 0; j < target; j++) {
-    const m = pages()[j], errs = validateSection(survey, m, answers);
-    if (errs.length) { errors = errs; move(j); return showErrors(); }
-    if (m === 'intro' && answers.consent !== CONSENT_YES) return result(...DECLINED);
-  }
+  if (!passed(target)) return;
   errors = []; move(target); render(); window.scrollTo(0, 0); $('#main').focus({ preventScroll: true });
 }
 async function next() {
   if (busy) return; notice = '';
-  if (major() !== 'review') return goTo(page + 1);
+  if (!isLast()) return goTo(page + 1);
+  if (!passed(pages().length)) return;
+  errors = [];
   if (preview) return result('미리보기를 마쳤습니다.', '설문 화면을 끝까지 확인했습니다. 응답은 저장되지 않았습니다.');
   busy = true; render();
   try { const r = await callServer('submitSurvey', { code: survey.code, requestId, answers: collectAnswers(survey, answers) }); result('응답이 제출되었습니다.', '끝까지 응답해 주셔서 감사합니다.\n보내 주신 의견은 2027년 지원사업 운영에 활용하겠습니다.', r.receipt || receiptOf(requestId)); }
@@ -189,7 +181,6 @@ document.addEventListener('click', e => {
     move(-1); render(); window.scrollTo(0, 0); return;
   }
   if (el.dataset.goto) return goTo(Number(el.dataset.goto));
-  if (el.dataset.edit) return goTo(Number(el.dataset.edit));
   if (el.id === 'home' || el.id === 'brand' || el.id === 'backHome') {
     e.preventDefault();
     if (page < 0 || finished || !Object.keys(answers).length || confirm('처음으로 돌아가면 입력한 응답이 지워집니다. 돌아갈까요?')) goHome();
@@ -208,6 +199,6 @@ window.addEventListener('beforeunload', e => { if (page >= 0 && !finished && Obj
 async function boot() {
   if (!window.SURVEY_BOOT) window.SURVEY_BOOT = { survey: await (await fetch('survey.json')).json() };
   landing();
-  if (window.SURVEY_API_ENDPOINT) { preview = true; callServer('getSurveyBoot').then(b => { preview = b.preview === true; }).catch(() => { preview = false; /* 확인에 실패하면 제출할 때 서버가 접수 여부를 판단합니다. */ }).finally(() => { if (busy || finished) return; if (page < 0) landing(); else if (major() === 'review') render(); }); }
+  if (window.SURVEY_API_ENDPOINT) { preview = true; callServer('getSurveyBoot').then(b => { preview = b.preview === true; }).catch(() => { preview = false; /* 확인에 실패하면 제출할 때 서버가 접수 여부를 판단합니다. */ }).finally(() => { if (busy || finished) return; if (page < 0) landing(); else if (isLast()) rerenderKeepScroll(document.activeElement?.dataset?.q ? document.activeElement : null); }); }
 }
 boot().catch(e => { $('#main').innerHTML = `<div class="main-error"><h1>설문을 불러오지 못했습니다.</h1><p>${esc(e.message)}</p><button class="btn" id="reloadSurvey">다시 불러오기</button></div>`; });
