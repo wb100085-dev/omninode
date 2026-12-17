@@ -65,7 +65,7 @@ function checkQuestion(s, q, a) {
     return q.pattern && !new RegExp(q.pattern).test(v.trim()) ? (q.error || '입력 형식을 확인해 주십시오.') : '';
   }
   if (otherOn(q, a)) return v === a[q.id + '__other'] ? '' : '선택 항목을 확인해 주십시오.';
-  if (q.type === 'list') return rankChoices(s, q, a).includes(v) ? '' : '1순위와 다른 사업, 참여 의향이 있는 사업 중에서 선택해 주십시오.';
+  if (q.type === 'list') return rankChoices(s, q, a).includes(v) ? '' : '1순위와 다른 프로그램, 참여 의향이 있는 프로그램 중에서 선택해 주십시오.';
   return q.choices.includes(v) ? '' : '선택 항목을 확인해 주십시오.';
 }
 export function validateSection(s, major, a) {
