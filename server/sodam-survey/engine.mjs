@@ -1,19 +1,34 @@
 // 소담스퀘어 경북 만족도·수요조사 공통 엔진 (브라우저와 Apps Script 서버가 같은 규칙을 씁니다)
 export const CONSENT_YES = '동의함';
 const LIMIT = { text: 500, paragraph: 5000 };
-export function allQuestions(s) { return s.sections.flatMap(x => x.items); }
+const EXPANDED = new WeakMap();
+// perChoice: 다른 문항(문3)의 선택지마다 따로 묻는 문항입니다. 선택지 순서대로 묶어 q4_1_p1 처럼 번호를 붙입니다.
+export function sectionItems(s, sec) {
+  if (EXPANDED.has(sec)) return EXPANDED.get(sec);
+  const out = [], each = sec.items.filter(q => q.perChoice);
+  for (const q of sec.items) {
+    if (!q.perChoice) { out.push(q); continue; }
+    if (q !== each[0]) continue;
+    const src = s.sections.flatMap(x => x.items).find(x => x.id === q.perChoice);
+    src.choices.forEach((c, k) => each.forEach(t => out.push({ ...t, id: t.id + '_p' + (k + 1), title: t.title + ' - ' + c, baseTitle: t.title, program: c })));
+  }
+  EXPANDED.set(sec, out);
+  return out;
+}
+export function allQuestions(s) { return s.sections.flatMap(x => sectionItems(s, x)); }
 export function majorSections(s) { return [...new Set(s.sections.map(x => x.major))]; }
 export function isEmpty(v) {
   return v === undefined || v === null || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && (!v.length || v.every(x => isEmpty(x))));
 }
 // notAllIn: 표 문항의 모든 줄이 같은 값(예: 모두 '없음')이면 묻지 않습니다.
 export function questionApplies(s, q, a) {
+  if (q.program) return Array.isArray((a || {})[q.perChoice]) && a[q.perChoice].includes(q.program);
   const c = q.notAllIn; if (!c) return true;
   const v = (a || {})[c.q], rows = allQuestions(s).find(x => x.id === c.q).rows;
   return !(Array.isArray(v) && rows.every((r, i) => v[i] === c.value));
 }
 export function visibleQuestions(s, major, a = {}) {
-  return s.sections.filter(x => x.major === major).flatMap(x => x.items).filter(q => questionApplies(s, q, a));
+  return s.sections.filter(x => x.major === major).flatMap(x => sectionItems(s, x)).filter(q => questionApplies(s, q, a));
 }
 export function isFirstRank(q) { return !!q.rank && /1순위$/.test(q.title); }
 export function isSecondRank(q) { return !!q.rank && /2순위$/.test(q.title); }

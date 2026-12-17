@@ -20,7 +20,16 @@ const pages = () => [...majorSections(survey), 'review'];
 const major = () => pages()[page];
 const sectionOf = m => survey.sections.find(s => s.major === m);
 const titleOf = m => m === 'review' ? '응답 확인' : m === 'intro' ? '조사 안내 및 동의' : sectionOf(m).title;
-function codeOf(q) { const m = q.title.match(/^문([\d-]+)\.\s*/); return m ? { code: '문' + m[1], label: q.title.slice(m[0].length) } : { code: '', label: q.title }; }
+function codeOf(q) { const t = q.baseTitle || q.title, m = t.match(/^문([\d-]+)\.\s*/); return m ? { code: '문' + m[1], label: t.slice(m[0].length) } : { code: '', label: t }; }
+// 참여한 프로그램마다 묻는 문항은 프로그램 이름을 단 묶음으로 나눠 그립니다.
+function byProgram(list, draw) {
+  const names = [...new Set(list.map(q => q.program).filter(Boolean))], first = list.findIndex(q => q.program);
+  return list.map((q, i) => {
+    if (!q.program) return draw(q);
+    if (i !== first) return '';
+    return names.map((name, n) => `<section class="program" aria-label="${esc(name)}"><h2 class="program-head"><span class="program-count">참여 프로그램 ${n + 1}/${names.length}</span>${esc(name)}</h2>${list.filter(x => x.program === name).map(draw).join('')}</section>`).join('');
+  }).join('');
+}
 function paragraphs(text, lines = false) { return String(text || '').trim().split(lines ? /\n+/ : /\n\s*\n/).filter(Boolean).map(p => '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>').join(''); }
 const contactLine = () => `${esc(survey.contact.name)} <a href="tel:${esc(survey.contact.phone)}">${esc(survey.contact.phone)}</a>`;
 
@@ -65,18 +74,18 @@ function answerText(q) {
 }
 function reviewBody() {
   return '<div class="section-body">' + majorSections(survey).filter(m => m !== 'intro').map((m, i) => {
-    const lines = visibleQuestions(survey, m, answers).filter(q => !isEmpty(answers[q.id]) || otherOn(q, answers)).map(q => {
+    const lines = byProgram(visibleQuestions(survey, m, answers).filter(q => !isEmpty(answers[q.id]) || otherOn(q, answers)), q => {
       const { code, label } = codeOf(q);
-      return `<div class="review-line"><dt>${esc(code ? code + (q.rank ? ' ' + label.slice(-3) : '') : label)}</dt><dd>${answerText(q)}</dd></div>`;
-    }).join('');
-    return `<div class="review-group"><div class="review-top"><h2>${i + 1}. ${esc(titleOf(m))}</h2><button class="text-btn" data-edit="${i + 1}" ${busy ? 'disabled' : ''}>수정</button></div><dl>${lines}</dl></div>`;
+      return `<dl class="review-line"><dt>${esc(code ? code + (q.rank ? ' ' + label.slice(-3) : '') : label)}</dt><dd>${answerText(q)}</dd></dl>`;
+    });
+    return `<div class="review-group"><div class="review-top"><h2>${i + 1}. ${esc(titleOf(m))}</h2><button class="text-btn" data-edit="${i + 1}" ${busy ? 'disabled' : ''}>수정</button></div><div class="review-lines">${lines}</div></div>`;
   }).join('') + '</div>';
 }
 function render() {
   if (page < 0) return landing();
   const m = major(), all = pages(), inner = m !== 'intro' && m !== 'review'; $('#home').hidden = false;
   const steps = all.map((s, i) => `<li class="step ${i === page ? 'active' : i < page ? 'done' : ''}" ${i === page ? 'aria-current="step"' : ''}><button class="step-link" data-goto="${i}" ${busy ? 'disabled' : ''} aria-label="${esc(titleOf(s))} 화면으로 이동"><span class="step-number">${i < page ? '✓' : i + 1}</span><span class="step-name">${esc(titleOf(s))}</span></button></li>`).join('');
-  const questions = () => visibleQuestions(survey, m, answers).map(renderQuestion).join('');
+  const questions = () => byProgram(visibleQuestions(survey, m, answers), renderQuestion);
   const content = m === 'review' ? reviewBody()
     : m === 'intro' ? `<div class="section-body"><div class="question intro-text">${paragraphs(survey.description)}<div class="privacy"><h2>${esc(sectionOf(m).title)}</h2>${paragraphs(sectionOf(m).help, true)}</div></div>${questions()}</div>`
       : `<div class="section-body">${questions()}</div>`;
