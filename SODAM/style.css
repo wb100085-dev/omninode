@@ -118,6 +118,7 @@ textarea.field{resize:vertical;min-height:120px;line-height:1.7}.other-field{mar
   .pill{font-size:17px}.landing h1{font-size:35px;margin:16px 0 12px}.lead{font-size:17px}.start-btn{width:100%;margin-top:22px}
   .hero-photo{justify-self:center;max-width:250px}
   .facts{grid-template-columns:1fr;gap:12px;margin-top:26px;padding:20px}.facts>div{display:grid;grid-template-columns:76px 1fr;align-items:baseline}.facts dd{font-size:16px;margin:0}
+  .steps{justify-content:space-between}.step.active .step-name{display:none}
   .survey-shell{padding:16px 14px 0}.section-head h1{font-size:26px}.section-body{padding:0 16px}.question{padding:22px 0}.program-head{margin:0 -16px;padding:11px 16px;font-size:17px}
   .question-title{font-size:17px}.options{grid-template-columns:1fr}.grid-label{font-size:16px}
   .scale-options{gap:4px}.scale{font-size:14px;letter-spacing:-.03em}.scale.plain{font-size:16px}.row-help{margin-left:0}

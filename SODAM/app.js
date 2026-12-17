@@ -135,7 +135,7 @@ function updateAnswer(el) {
     el.closest('.grid-row')?.classList.remove('missing');
     rerender = allQuestions(survey).some(x => x.notAllIn?.q === id);
   } else if (q.type === 'checkbox') updateCheckbox(q, el);
-  else if (q.type === 'mc') { const other = el.value === '__other__'; answers[id + '__other_selected'] = other; answers[id] = other ? (answers[id + '__other'] || '') : el.value; rerender = !!q.other; }
+  else if (q.type === 'mc') { const other = el.value === '__other__'; answers[id + '__other_selected'] = other; answers[id] = other ? (answers[id + '__other'] || '') : el.value; rerender = !!q.other || allQuestions(survey).some(x => x.showIf?.q === id); }
   else answers[id] = el.value;
   // 참여 의향이나 1순위가 바뀌어 고를 수 없게 된 순위 답은 비웁니다.
   for (const x of allQuestions(survey).filter(x => x.rank && (x.notAllIn?.q === id || (isFirstRank(q) && x.rank === q.rank)))) if (!isEmpty(answers[x.id]) && !rankChoices(survey, x, answers).includes(answers[x.id])) delete answers[x.id];

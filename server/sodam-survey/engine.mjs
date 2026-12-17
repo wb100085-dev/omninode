@@ -20,9 +20,11 @@ export function majorSections(s) { return [...new Set(s.sections.map(x => x.majo
 export function isEmpty(v) {
   return v === undefined || v === null || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && (!v.length || v.every(x => isEmpty(x))));
 }
+// showIf: 다른 문항에서 정해진 답을 골랐을 때만 묻습니다.
 // notAllIn: 표 문항의 모든 줄이 같은 값(예: 모두 '없음')이면 묻지 않습니다.
 export function questionApplies(s, q, a) {
   if (q.program) return Array.isArray((a || {})[q.perChoice]) && a[q.perChoice].includes(q.program);
+  if (q.showIf) return (a || {})[q.showIf.q] === q.showIf.value;
   const c = q.notAllIn; if (!c) return true;
   const v = (a || {})[c.q], rows = allQuestions(s).find(x => x.id === c.q).rows;
   return !(Array.isArray(v) && rows.every((r, i) => v[i] === c.value));
