@@ -593,7 +593,10 @@
       "maxDuration": 60
     },
     "api/sodam-survey.mjs": {
-      "maxDuration": 60
+      "maxDuration": 60,
+      "regions": [
+        "icn1"
+      ]
     }
   }
 }
