@@ -55,7 +55,7 @@ function renderQuestion(q) {
 }
 function landing() {
   survey = window.SURVEY_BOOT.survey; page = -1; $('#home').hidden = true; $('#agency').textContent = survey.agency;
-  $('#main').innerHTML = `<section class="landing"><div class="landing-hero"><div><p class="pill">소담스퀘어 경북</p><h1>2026년 지원사업<br>만족도 및 수요조사</h1><p class="lead">참여하신 프로그램은 어떠셨는지,<br>2027년에는 어떤 지원이 필요한지 들려주세요.</p><button class="btn primary start-btn" id="startSurvey">설문 시작하기 <span aria-hidden="true">→</span></button></div><img class="hero-photo" src="${asset('mascot.jpg')}" alt="확성기를 든 소담스퀘어 경북 캐릭터 소담트레이너" width="803" height="803"></div><dl class="facts">${survey.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>문의</dt><dd>${contactLine()}</dd></div></dl>${preview ? '<div class="preview-note">미리보기 화면입니다. 응답은 저장되지 않습니다.</div>' : ''}</section>`;
+  $('#main').innerHTML = `<section class="landing"><div class="landing-hero"><div><p class="pill">소담스퀘어 경북</p><h1>2026년 지원사업<br>만족도 및 수요조사</h1><p class="lead">참여하신 프로그램은 어떠셨는지,<br>2027년에는 어떤 지원이 필요한지 들려주세요.</p><button class="btn primary start-btn" id="startSurvey">설문 시작하기 <span aria-hidden="true">→</span></button></div><img class="hero-photo" src="${asset('mascot.webp')}" alt="확성기를 든 소담스퀘어 경북 캐릭터 소담트레이너" width="803" height="803"></div><dl class="facts">${survey.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>문의</dt><dd>${contactLine()}</dd></div></dl>${preview ? '<div class="preview-note">미리보기 화면입니다. 응답은 저장되지 않습니다.</div>' : ''}</section>`;
 }
 function answerText(q) {
   const v = answers[q.id];
@@ -136,7 +136,7 @@ function updateAnswer(el) {
 }
 function result(title, text, code) {
   finished = true;
-  $('#main').innerHTML = `<section class="result"><img src="${asset('mascot.jpg')}" alt="" width="150" height="150"><h1>${esc(title)}</h1>${paragraphs(text)}${code ? `<p class="result-code">접수번호 <strong>${esc(code)}</strong></p>` : ''}<button class="btn" id="backHome">처음 화면으로</button></section>`;
+  $('#main').innerHTML = `<section class="result"><img src="${asset('mascot.webp')}" alt="" width="150" height="150"><h1>${esc(title)}</h1>${paragraphs(text)}${code ? `<p class="result-code">접수번호 <strong>${esc(code)}</strong></p>` : ''}<button class="btn" id="backHome">처음 화면으로</button></section>`;
   window.scrollTo(0, 0);
 }
 const receiptOf = id => 'SD-' + id.slice(14, 22).toUpperCase();
