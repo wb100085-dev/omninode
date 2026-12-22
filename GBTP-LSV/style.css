@@ -166,3 +166,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 /* 첫 화면 사진: 차 지붕·바퀴가 잘리지 않게 사진 비율(약 4:3) 그대로 */
 .hero-photo{aspect-ratio:850/643}
 @media(max-width:560px){.hero-photo{aspect-ratio:850/643}}
+/* 마지막 화면: 제출 버튼을 화면에 붙여 두지 않고 맨 아래에만 둡니다(문10·11을 못 보고 제출하지 않게) */
+.navigation.at-end{position:static;background:none}
+.navigation.at-end .nav-note{display:block}
+@media(max-width:800px){.navigation.at-end{flex-wrap:wrap}.navigation.at-end .nav-note{order:-1;flex:0 0 100%;text-align:center}}
