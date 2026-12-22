@@ -1,0 +1,1444 @@
+{
+  "code": "LSV",
+  "title": "2026년 LSV 글로벌 혁신 규제자유특구 수혜기업 성과 및 만족도 조사",
+  "project": "경상북도 수요특화 모듈형 LSV 글로벌 혁신 규제자유특구",
+  "description": "귀사의 무궁한 발전을 기원합니다.\n\n안녕하십니까? 저희 경북테크노파크는 「경북 수요특화 모듈형 LSV 글로벌 혁신 규제자유특구」 사업과 관련하여 참여 기업들을 대상으로 사업 수행에 따른 성과 및 만족도 조사를 실시하고 있습니다.\n\n이에 본 사업에 참여한 기업들의 성장과 지원사업으로 인한 성과분석을 통해 향후 체계적이고 종합적인 사업지원 시스템을 구축하고, 지원사업의 개선방안과 추진방향을 제시하는데 유용한 자료로 활용하고자 하오니 과제 책임자와 담당자 여러분들의 관심과 협조를 부탁드립니다.\n\n※ 본 조사는 통계법 제 33조, 34조에 의거 통계 목적 이외에는 절대 사용되지 않으며 비밀이 보장됨을 알려드립니다.\n\n2026년 12월\n(재)경북테크노파크원장\n\n조사 기간 | 2026.12.27.(일요일)까지\n제출 증빙 | 2026년(당해) 성과 증빙만 ‘C 지원 성과’ 화면의 항목별 ‘증빙 올리기’에서 올려 주십시오. 예) 매출: 세금계산서 등, 수출: 수출실적증명서 또는 인보이스 등, 고용: 4대보험 가입자 명부, 기타: 특허·인증서 등 (2025년 실적은 증빙 불필요, 업로드 애로사항 발생시 hys@omninode.kr로 제출 요망)\n문의처 | 경북테크노파크 안소희 책임연구원 ash1019@gbtp.or.kr 054-339-0902\n성과조사용역기관 | ㈜옴니노드 hys@omninode.kr",
+  "sections": [
+    {
+      "id": "intro",
+      "major": "intro",
+      "title": "개인정보 수집 및 활용 동의",
+      "help": "수집·이용 목적 : LSV 글로벌 혁신 규제자유특구 수혜기업 성과 및 만족도 조사 응답 확인과 결과 분석\n수집 항목 : 기업명, 대표자명, 소재지, 작성자 성명, 부서/직위, 전화번호, E-mail\n보유·이용 기간 : 결과보고서 제출 후 지체 없이 파기\n응답 내용은 통계 목적으로만 활용하며, 개별 기업의 응답은 외부에 공개하지 않습니다.\n개인정보 수집·이용에 동의하지 않을 권리가 있으며, 동의하지 않으시면 설문에 참여하실 수 없습니다.",
+      "items": [
+        {
+          "id": "L_consent",
+          "type": "mc",
+          "title": "개인정보 수집·이용에 동의하십니까?",
+          "required": true,
+          "choices": [
+            "개인정보 수집·이용에 동의함",
+            "동의하지 않음 (조사 종료)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "general",
+      "major": "A",
+      "title": "일반 현황",
+      "help": "",
+      "items": [
+        {
+          "id": "L_name",
+          "type": "text",
+          "title": "작성자 성명",
+          "required": true,
+          "card": "작성자",
+          "label": "성명"
+        },
+        {
+          "id": "L_position",
+          "type": "text",
+          "title": "작성자 부서/직위",
+          "required": true,
+          "placeholder": "예: 기술연구소 / 과장",
+          "card": "작성자",
+          "label": "부서/직위"
+        },
+        {
+          "id": "L_phone",
+          "type": "text",
+          "title": "작성자 전화번호",
+          "required": true,
+          "inputmode": "tel",
+          "pattern": "^0[0-9]{1,2}-?[0-9]{3,4}-?[0-9]{4}$",
+          "placeholder": "예: 054-000-0000 또는 010-0000-0000",
+          "error": "전화번호를 054-000-0000 또는 010-0000-0000 형식으로 입력해 주십시오.",
+          "card": "작성자",
+          "label": "전화번호"
+        },
+        {
+          "id": "L_email",
+          "type": "text",
+          "title": "작성자 E-mail",
+          "required": true,
+          "inputmode": "email",
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "placeholder": "예: name@company.co.kr",
+          "error": "E-mail 주소 형식을 확인해 주십시오.",
+          "card": "작성자",
+          "label": "E-mail"
+        },
+        {
+          "id": "L_company",
+          "type": "text",
+          "title": "기업명",
+          "required": true,
+          "placeholder": "예: ㈜○○○○"
+        },
+        {
+          "id": "L_ceo",
+          "type": "text",
+          "title": "대표자명",
+          "required": true
+        },
+        {
+          "id": "L_address",
+          "type": "text",
+          "title": "소재지(칠곡군 기준)",
+          "required": true,
+          "placeholder": "예) 경상북도 칠곡군 ○○읍 ○○로 00"
+        },
+        {
+          "id": "L_founded",
+          "type": "text",
+          "title": "설립연도",
+          "required": true,
+          "inputmode": "numeric",
+          "pattern": "^(19|20)[0-9]{2}$",
+          "placeholder": "예: 2015",
+          "error": "설립연도를 네 자리 숫자(예: 2015)로 입력해 주십시오."
+        },
+        {
+          "id": "L_size",
+          "type": "mc",
+          "title": "기업 규모",
+          "required": true,
+          "choices": [
+            "중소기업",
+            "중견기업",
+            "기관"
+          ],
+          "other": true,
+          "otherPlaceholder": "기업 규모·유형을 입력해 주십시오"
+        },
+        {
+          "id": "L_industry",
+          "type": "text",
+          "title": "업종(KSIC코드)",
+          "required": true,
+          "autocomplete": "ksic",
+          "placeholder": "업종 이름이나 코드로 검색 (예: 자동차 부품, 30399)",
+          "help": "한국표준산업분류(제11차) 세세분류에서 검색해 골라 주십시오. 찾는 업종이 없으면 직접 입력할 수 있습니다."
+        },
+        {
+          "id": "L_product",
+          "type": "text",
+          "title": "주생산품(서비스)",
+          "required": true,
+          "placeholder": "예: 저속 전기차 모듈형 차체"
+        },
+        {
+          "id": "L_type",
+          "type": "checkbox",
+          "title": "특구 참여 유형(중복체크가능)",
+          "required": true,
+          "choices": [
+            "특구사업자",
+            "R&D",
+            "재정지원(비R&D)",
+            "책임보험"
+          ],
+          "mustInclude": "특구사업자",
+          "choiceNotes": {
+            "특구사업자": "(필수체크)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "major": "C",
+      "title": "지원 성과",
+      "help": "",
+      "items": [
+        {
+          "id": "L_c2_head",
+          "type": "info",
+          "title": "문2. 귀사가 본 사업의 지원으로 얻은 경제적 성과를 기입해 주십시오.",
+          "text": "※ 2026년 성과는 본 사업 기간(2026. 7. 1. ~ 12. 31.)을 기준으로 작성해 주십시오.\n※ ‘R&D·비R&D 수행(지원)으로 발생한’ 칸은 2026년 전체 실적 중 본 사업으로 직접 발생한 금액·인원만 적어 주십시오. 예) 전체 매출 10억 원 중 본 사업 관련 1억 원 → 100(백만원)\n※ R&D와 비R&D 성과는 나눠서 적어 주십시오(같은 성과를 두 곳에 중복해 적지 마십시오).\n※ 2026년 성과 증빙은 항목마다 아래 ‘증빙 올리기’에서 올려 주십시오(2025년은 증빙 불필요).\n※ 해당이 없으면 입력칸 옆 ‘해당없음’을 눌러 주십시오. (실적이 0이면 0을 입력)"
+        },
+        {
+          "id": "L_c_sales_25",
+          "type": "number",
+          "title": "문2. 1) 매출액(수출액 포함) 2025년(전년)(백만원)",
+          "label": "2025년(전년)",
+          "unit": "백만원",
+          "required": true,
+          "card": "경영성과 · 1) 매출액(수출액 포함)",
+          "na": true
+        },
+        {
+          "id": "L_c_sales_26",
+          "type": "number",
+          "title": "문2. 1) 매출액(수출액 포함) 2026년(당해, 예상)(백만원)",
+          "label": "2026년(당해, 예상)",
+          "unit": "백만원",
+          "required": true,
+          "card": "경영성과 · 1) 매출액(수출액 포함)",
+          "na": true
+        },
+        {
+          "id": "L_c_sales_rnd",
+          "type": "number",
+          "title": "문2. 1) └ R&D 수행으로 발생한 매출액 2026년(백만원)",
+          "label": "(해당시) R&D 수행으로 발생한 매출액",
+          "unit": "백만원",
+          "required": false,
+          "card": "경영성과 · 1) 매출액(수출액 포함)",
+          "showIf": {
+            "q": "L_type",
+            "has": "R&D"
+          },
+          "na": true,
+          "sub": "2026년(당해)"
+        },
+        {
+          "id": "L_c_sales_non",
+          "type": "number",
+          "title": "문2. 1) └ 비R&D 수행으로 발생한 매출액 2026년(백만원)",
+          "label": "(해당시) 비R&D 수행으로 발생한 매출액",
+          "unit": "백만원",
+          "required": false,
+          "card": "경영성과 · 1) 매출액(수출액 포함)",
+          "showIf": {
+            "q": "L_type",
+            "has": "재정지원(비R&D)"
+          },
+          "na": true,
+          "sub": "2026년(당해)"
+        },
+        {
+          "id": "L_ev_sales",
+          "type": "upload",
+          "label": "2026년 매출 증빙",
+          "hint": "세금계산서 등",
+          "prefix": "매출",
+          "card": "경영성과 · 1) 매출액(수출액 포함)",
+          "title": "2026년 매출 증빙"
+        },
+        {
+          "id": "L_c_export_25",
+          "type": "number",
+          "title": "문2. 2) 수출액 2025년(전년)(백만원)",
+          "label": "2025년(전년)",
+          "unit": "백만원",
+          "required": true,
+          "card": "경영성과 · 2) 수출액",
+          "na": true
+        },
+        {
+          "id": "L_c_export_26",
+          "type": "number",
+          "title": "문2. 2) 수출액 2026년(당해, 예상)(백만원)",
+          "label": "2026년(당해, 예상)",
+          "unit": "백만원",
+          "required": true,
+          "card": "경영성과 · 2) 수출액",
+          "na": true
+        },
+        {
+          "id": "L_c_export_rnd",
+          "type": "number",
+          "title": "문2. 2) └ R&D 수행으로 발생한 수출액 2026년(백만원)",
+          "label": "(해당시) R&D 수행으로 발생한 수출액",
+          "unit": "백만원",
+          "required": false,
+          "card": "경영성과 · 2) 수출액",
+          "showIf": {
+            "q": "L_type",
+            "has": "R&D"
+          },
+          "na": true,
+          "sub": "2026년(당해)"
+        },
+        {
+          "id": "L_c_export_non",
+          "type": "number",
+          "title": "문2. 2) └ 비R&D 수행으로 발생한 수출액 2026년(백만원)",
+          "label": "(해당시) 비R&D 수행으로 발생한 수출액",
+          "unit": "백만원",
+          "required": false,
+          "card": "경영성과 · 2) 수출액",
+          "showIf": {
+            "q": "L_type",
+            "has": "재정지원(비R&D)"
+          },
+          "na": true,
+          "sub": "2026년(당해)"
+        },
+        {
+          "id": "L_ev_export",
+          "type": "upload",
+          "label": "2026년 수출 증빙",
+          "hint": "수출실적증명서 또는 인보이스",
+          "prefix": "수출",
+          "card": "경영성과 · 2) 수출액",
+          "title": "2026년 수출 증빙"
+        },
+        {
+          "id": "L_c_accident",
+          "type": "number",
+          "title": "문2. 3) LSV 실증 성과 └ 안전사고 발생 건수 2026년(건)",
+          "label": "안전사고 발생 건수 (2026년)",
+          "unit": "건",
+          "required": true,
+          "card": "실증성과(기업자율지표) · 3) LSV 실증 성과(DATA)",
+          "na": true
+        },
+        {
+          "id": "L_c_data",
+          "type": "text",
+          "title": "문2. 3) LSV 실증 성과 └ 실증 데이터 확보여부 2026년",
+          "label": "실증 데이터 확보여부 (2026년)",
+          "placeholder": "예) OO데이터 확보",
+          "card": "실증성과(기업자율지표) · 3) LSV 실증 성과(DATA)",
+          "wide": true
+        },
+        {
+          "id": "L_c_invest_25",
+          "type": "number",
+          "title": "문2. 4) 투자유치액 2025년(전년)(백만원)",
+          "label": "2025년(전년)",
+          "unit": "백만원",
+          "required": true,
+          "card": "투자성과 · 4) 투자유치액",
+          "na": true
+        },
+        {
+          "id": "L_c_invest_26",
+          "type": "number",
+          "title": "문2. 4) 투자유치액 2026년(당해, 예상)(백만원)",
+          "label": "2026년(당해, 예상)",
+          "unit": "백만원",
+          "required": true,
+          "card": "투자성과 · 4) 투자유치액",
+          "na": true
+        },
+        {
+          "id": "L_ev_invest",
+          "type": "upload",
+          "label": "2026년 투자유치 증빙",
+          "hint": "투자계약서·주금납입증명서 등",
+          "prefix": "투자",
+          "card": "투자성과 · 4) 투자유치액",
+          "title": "2026년 투자유치 증빙"
+        },
+        {
+          "id": "L_c_emp_25",
+          "type": "number",
+          "title": "문2. 5) 전체 종업원 수 2025년(전년)(명)",
+          "label": "2025년(전년)",
+          "unit": "명",
+          "required": true,
+          "card": "고용성과(4대보험 가입자) · 5) 전체 종업원 수",
+          "na": true
+        },
+        {
+          "id": "L_c_emp_26",
+          "type": "number",
+          "title": "문2. 5) 전체 종업원 수 2026년(당해, 예상)(명)",
+          "label": "2026년(당해, 예상)",
+          "unit": "명",
+          "required": true,
+          "card": "고용성과(4대보험 가입자) · 5) 전체 종업원 수",
+          "na": true
+        },
+        {
+          "id": "L_c_emp_rnd",
+          "type": "number",
+          "title": "문2. 5) └ R&D 지원으로 발생한 신규고용 2026년(명)",
+          "label": "(해당시) R&D 지원으로 발생한 신규고용",
+          "unit": "명",
+          "required": false,
+          "card": "고용성과(4대보험 가입자) · 5) 전체 종업원 수",
+          "showIf": {
+            "q": "L_type",
+            "has": "R&D"
+          },
+          "na": true,
+          "sub": "2026년(당해)"
+        },
+        {
+          "id": "L_c_emp_non",
+          "type": "number",
+          "title": "문2. 5) └ 비R&D 지원으로 발생한 신규고용 2026년(명)",
+          "label": "(해당시) 비R&D 지원으로 발생한 신규고용",
+          "unit": "명",
+          "required": false,
+          "card": "고용성과(4대보험 가입자) · 5) 전체 종업원 수",
+          "showIf": {
+            "q": "L_type",
+            "has": "재정지원(비R&D)"
+          },
+          "na": true,
+          "sub": "2026년(당해)"
+        },
+        {
+          "id": "L_ev_emp",
+          "type": "upload",
+          "label": "2026년 고용 증빙",
+          "hint": "4대보험 가입자 명부 등",
+          "prefix": "고용",
+          "card": "고용성과(4대보험 가입자) · 5) 전체 종업원 수",
+          "title": "2026년 고용 증빙"
+        },
+        {
+          "id": "L_c3_head",
+          "type": "info",
+          "title": "문3. 귀사가 본 사업의 지원으로 얻은 기술적·실증 성과를 기입해 주십시오. (2026. 07. 01. ~ 2026. 12. 31. 기간내)",
+          "text": "※ 해당이 없으면 입력칸 옆 ‘해당없음’을 눌러 주십시오. (실적이 0이면 0을 입력)"
+        },
+        {
+          "id": "L_c3_pat_app",
+          "type": "number",
+          "title": "문3. 특허 출원(건)",
+          "label": "특허 출원",
+          "unit": "건",
+          "required": true,
+          "card": "기술적·실증 성과",
+          "na": true
+        },
+        {
+          "id": "L_c3_pat_reg",
+          "type": "number",
+          "title": "문3. 특허 등록(건)",
+          "label": "특허 등록",
+          "unit": "건",
+          "required": true,
+          "card": "기술적·실증 성과",
+          "na": true
+        },
+        {
+          "id": "L_c3_cert",
+          "type": "number",
+          "title": "문3. 인증 획득(건)",
+          "label": "인증 획득",
+          "unit": "건",
+          "required": true,
+          "card": "기술적·실증 성과",
+          "na": true
+        },
+        {
+          "id": "L_c3_proto",
+          "type": "number",
+          "title": "문3. 시제품 제작(건)",
+          "label": "시제품 제작",
+          "unit": "건",
+          "required": true,
+          "card": "기술적·실증 성과",
+          "na": true
+        },
+        {
+          "id": "L_c3_mou",
+          "type": "number",
+          "title": "문3. MOU 추진(건)",
+          "label": "MOU 추진",
+          "unit": "건",
+          "required": true,
+          "card": "기술적·실증 성과",
+          "na": true
+        },
+        {
+          "id": "L_c3_etc",
+          "type": "number",
+          "title": "문3. 기타(건)",
+          "label": "기타",
+          "unit": "건",
+          "required": false,
+          "card": "기술적·실증 성과",
+          "na": true
+        },
+        {
+          "id": "L_c3_etc_desc",
+          "type": "text",
+          "title": "문3. 기타 내용",
+          "label": "기타 내용 작성",
+          "placeholder": "예) 기술이전 1건",
+          "card": "기술적·실증 성과",
+          "wide": true
+        },
+        {
+          "id": "L_ev_tech",
+          "type": "upload",
+          "label": "기술적·실증 성과 증빙",
+          "hint": "특허·인증서, 시제품 사진, MOU 문서 등",
+          "prefix": "기술성과",
+          "card": "기술적·실증 성과",
+          "title": "기술적·실증 성과 증빙"
+        },
+        {
+          "id": "L_c3_biz",
+          "type": "mc",
+          "title": "문3. 개발 제품 사업화",
+          "label": "개발 제품 사업화",
+          "required": true,
+          "choices": [
+            "있음",
+            "없음"
+          ]
+        },
+        {
+          "id": "L_c3_biz_n",
+          "type": "number",
+          "title": "문3. 개발 제품 사업화 건수(건)",
+          "label": "사업화 건수",
+          "unit": "건",
+          "required": true,
+          "showIf": {
+            "q": "L_c3_biz",
+            "in": [
+              "있음"
+            ]
+          },
+          "na": true
+        },
+        {
+          "id": "L_c3_perf_before",
+          "type": "number",
+          "title": "문3. 제품 성능 수준 지원 전 경쟁제품 대비(%)",
+          "label": "지원 전 경쟁제품 대비",
+          "unit": "%",
+          "required": false,
+          "card": "제품 성능 수준",
+          "na": true
+        },
+        {
+          "id": "L_c3_perf_after",
+          "type": "number",
+          "title": "문3. 제품 성능 수준 지원 후(%)",
+          "label": "⇒ 지원 후",
+          "unit": "%",
+          "required": false,
+          "card": "제품 성능 수준",
+          "na": true
+        }
+      ]
+    },
+    {
+      "id": "change",
+      "major": "D",
+      "title": "정성적 변화 (기여도)",
+      "help": "",
+      "items": [
+        {
+          "id": "L_d",
+          "type": "grid",
+          "title": "문4. 본 사업의 지원이 귀사의 아래 항목에 기여한 정도를 선택해 주십시오.",
+          "required": true,
+          "rows": [
+            "1) LSV 관련 핵심 기술력 및 제품 완성도 향상",
+            "2) 모듈형 설계 및 안전성·내구성 검증 역량 강화",
+            "3) 연구개발(R&D) 및 시험·인증 대응 역량 확보",
+            "4) 신규 시장 진입 및 국내외 판로 개척 기회 확대",
+            "5) 제품 상용화 및 매출 창출 가능성 제고",
+            "6) 기업 인지도 및 대외 신뢰도 상승",
+            "7) 특구 내 산·학·연·관 협력 네트워크 구축",
+            "8) 수요처 및 글로벌(해외 실증) 파트너십 확보",
+            "9) 규제특례를 통한 신기술·신제품의 현장 실증 기회 확보",
+            "10) 실증 데이터 축적을 통한 관련 법령·규제 개선 기여도"
+          ],
+          "groups": [
+            [
+              "기술역량",
+              3
+            ],
+            [
+              "사업화·마케팅",
+              3
+            ],
+            [
+              "네트워크",
+              2
+            ],
+            [
+              "규제개선·실증",
+              2
+            ]
+          ],
+          "columns": [
+            "매우 낮음",
+            "낮음",
+            "보통",
+            "높음",
+            "매우 높음"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "major": "E",
+      "title": "지원 사업 만족도",
+      "help": "",
+      "items": [
+        {
+          "id": "L_e",
+          "type": "grid",
+          "title": "문5. 본 사업 수행 과정에 대한 귀사의 만족도를 단계별로 선택해 주십시오.",
+          "required": true,
+          "rows": [
+            "1) 사업 공고의 편리성(홈페이지 및 이메일링)",
+            "2) 사업 접수의 편리성(경북TP 홈페이지 접수)",
+            "3) 기타 찾아가는 설명회 및 컨설팅",
+            "4) 사업계획서 등 제출 서류",
+            "5) 사업 평가 및 선정의 형평성",
+            "6) 사업 평가 결과 안내 및 수정 사업계획 작성",
+            "7) 중간점검 및 현장 점검",
+            "8) 사업 운영에 대한 안내 및 애로사항 해결",
+            "9) 사업 기간",
+            "10) 사업비 교부 및 결과보고 제출",
+            "11) 중기부, KIAT, 중진공, 지자체, 경북TP 등 요청서류"
+          ],
+          "groups": [
+            [
+              "공고·접수 단계",
+              3
+            ],
+            [
+              "평가·선정 단계",
+              3
+            ],
+            [
+              "사업 수행 단계",
+              4
+            ],
+            [
+              "사후 관리 단계",
+              1
+            ]
+          ],
+          "columns": [
+            "매우 불만족",
+            "불만족",
+            "보통",
+            "만족",
+            "매우 만족"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overall",
+      "major": "E2",
+      "title": "지원 사업 만족도 (종합 만족도·참여 의향)",
+      "help": "",
+      "items": [
+        {
+          "id": "L_f6_head",
+          "type": "info",
+          "title": "문6. 본 사업의 지원 규모·기간의 적절성과 종합 만족도, 향후 필요성에 대해 선택해 주십시오.",
+          "text": "만족도 (해당 사업만 표기) - A. 일반 현황에서 체크한 지원만 아래에 표시됩니다."
+        },
+        {
+          "id": "L_f6_rnd",
+          "type": "grid",
+          "title": "문6. 지원 규모·기간의 적절성과 종합 만족도 - R&D",
+          "label": "R&D",
+          "required": true,
+          "showIf": {
+            "q": "L_type",
+            "has": "R&D"
+          },
+          "rows": [
+            "1) 지원 규모의 적절성",
+            "2) 지원 기간의 적절성",
+            "3) 사업 전반에 대한 종합 만족도",
+            "4) 향후 본 사업의 지속 필요 정도"
+          ],
+          "columns": [
+            "매우 불만족",
+            "불만족",
+            "보통",
+            "만족",
+            "매우 만족"
+          ]
+        },
+        {
+          "id": "L_f6_non",
+          "type": "grid",
+          "title": "문6. 지원 규모·기간의 적절성과 종합 만족도 - 재정지원(비R&D)",
+          "label": "재정지원(비R&D)",
+          "required": true,
+          "showIf": {
+            "q": "L_type",
+            "has": "재정지원(비R&D)"
+          },
+          "rows": [
+            "1) 지원 규모의 적절성",
+            "2) 지원 기간의 적절성",
+            "3) 사업 전반에 대한 종합 만족도",
+            "4) 향후 본 사업의 지속 필요 정도"
+          ],
+          "columns": [
+            "매우 불만족",
+            "불만족",
+            "보통",
+            "만족",
+            "매우 만족"
+          ]
+        },
+        {
+          "id": "L_f6_ins",
+          "type": "grid",
+          "title": "문6. 지원 규모·기간의 적절성과 종합 만족도 - 책임보험",
+          "label": "책임보험",
+          "required": true,
+          "showIf": {
+            "q": "L_type",
+            "has": "책임보험"
+          },
+          "rows": [
+            "1) 지원 규모의 적절성",
+            "2) 지원 기간의 적절성",
+            "3) 사업 전반에 대한 종합 만족도",
+            "4) 향후 본 사업의 지속 필요 정도"
+          ],
+          "columns": [
+            "매우 불만족",
+            "불만족",
+            "보통",
+            "만족",
+            "매우 만족"
+          ]
+        },
+        {
+          "id": "L_intent",
+          "type": "mc",
+          "title": "문7. 귀사는 27년 본 사업(특구사업자 참여, R&D, 비R&D, 책임보험)에 지속적으로 참여하실 의향이 있으십니까?",
+          "required": true,
+          "choices": [
+            "전혀 의향이 없다",
+            "의향이 없다",
+            "의향이 있다",
+            "매우 의향이 있다"
+          ]
+        },
+        {
+          "id": "L_no_1",
+          "type": "list",
+          "title": "문7-1. 참여 의향이 없는 이유 1순위",
+          "required": true,
+          "rank": "no",
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "전혀 의향이 없다",
+              "의향이 없다"
+            ]
+          },
+          "help": "참여 의향이 없는 이유를 순위별로 2가지 이내에서 선택해 주십시오.",
+          "choices": [
+            "LSV관련 실증, 사업화 성과 및 시장성 부족",
+            "LSV 관련 규제 개선 지연 및 제도적 한계",
+            "기업 부담금(매칭펀드) 및 실증 비용 부담",
+            "행정 절차 및 실증 관리 부담 과다",
+            "내부 경영 여건 변화 및 사업 방향 전환",
+            "기타"
+          ]
+        },
+        {
+          "id": "L_no_2",
+          "type": "list",
+          "title": "문7-1. 참여 의향이 없는 이유 2순위",
+          "required": false,
+          "rank": "no",
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "전혀 의향이 없다",
+              "의향이 없다"
+            ]
+          },
+          "help": "2순위가 없으면 비워 두셔도 됩니다.",
+          "choices": [
+            "LSV관련 실증, 사업화 성과 및 시장성 부족",
+            "LSV 관련 규제 개선 지연 및 제도적 한계",
+            "기업 부담금(매칭펀드) 및 실증 비용 부담",
+            "행정 절차 및 실증 관리 부담 과다",
+            "내부 경영 여건 변화 및 사업 방향 전환",
+            "기타"
+          ]
+        },
+        {
+          "id": "L_no_other",
+          "type": "text",
+          "title": "문7-1. 기타 이유",
+          "required": true,
+          "help": "기타를 선택하신 경우 이유를 입력해 주십시오.",
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "전혀 의향이 없다",
+              "의향이 없다"
+            ],
+            "and": {
+              "any": [
+                "L_no_1",
+                "L_no_2"
+              ],
+              "in": [
+                "기타"
+              ]
+            }
+          }
+        },
+        {
+          "id": "L_yes_biz",
+          "type": "checkbox",
+          "title": "문7-2. (문 7의 ③, ④ 응답자) 참여 의향이 있는 사업과 필요 예산 규모(국비+지방비)를 작성해주십시오.(중복 가능)",
+          "required": true,
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ]
+          },
+          "choices": [
+            "R&D",
+            "재정지원(비R&D)",
+            "책임보험",
+            "특구사업자참여"
+          ],
+          "amounts": {
+            "R&D": "L_yes_amt_rnd",
+            "재정지원(비R&D)": "L_yes_amt_non",
+            "특구사업자참여": "L_yes_amt_zone"
+          }
+        },
+        {
+          "id": "L_yes_amt_rnd",
+          "type": "number",
+          "title": "문7-2. R&D 필요 예산(억원)",
+          "label": "필요 예산",
+          "unit": "억원",
+          "required": true,
+          "inline": true,
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "R&D"
+            }
+          }
+        },
+        {
+          "id": "L_yes_amt_non",
+          "type": "number",
+          "title": "문7-2. 재정지원(비R&D) 필요 예산(억원)",
+          "label": "필요 예산",
+          "unit": "억원",
+          "required": true,
+          "inline": true,
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "재정지원(비R&D)"
+            }
+          }
+        },
+        {
+          "id": "L_yes_amt_zone",
+          "type": "number",
+          "title": "문7-2. 특구사업자참여 필요 예산(억원)",
+          "label": "필요 예산",
+          "unit": "억원",
+          "required": true,
+          "inline": true,
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "특구사업자참여"
+            }
+          }
+        },
+        {
+          "id": "L_n_head",
+          "type": "info",
+          "title": "문7-3. (문 7-2의 ②응답자) 27년 재정지원 비R&D 수요조사",
+          "text": "* 27년 비R&D 예산측정을 위함 “현지실증”지원과 “해외인증” 지원 수요를 조사하기 위함입니다.",
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "재정지원(비R&D)"
+            }
+          }
+        },
+        {
+          "id": "L_n_program",
+          "type": "mc",
+          "title": "문7-3. 프로그램",
+          "label": "프로그램",
+          "required": true,
+          "choices": [
+            "현지실증",
+            "해외인증"
+          ],
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "재정지원(비R&D)"
+            }
+          }
+        },
+        {
+          "id": "L_n_target",
+          "type": "mc",
+          "title": "문7-3. 실증대상",
+          "label": "실증대상",
+          "required": true,
+          "choices": [
+            "수요특화 다품종 소량 비즈니스 모듈 상용화 실증",
+            "다목적 베이스 플랫폼 상용화 실증"
+          ],
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "재정지원(비R&D)"
+            }
+          }
+        },
+        {
+          "id": "L_n_type",
+          "type": "mc",
+          "title": "문7-3. 지원유형",
+          "label": "지원유형",
+          "required": true,
+          "choices": [
+            "개별형(결과물:개별 신청기업 산출물)",
+            "패키지형(결과물:컨소시엄 산출물)"
+          ],
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "재정지원(비R&D)"
+            }
+          }
+        },
+        {
+          "id": "L_n_item",
+          "type": "paragraph",
+          "title": "문7-3. 아이템 설명",
+          "label": "아이템 설명",
+          "required": true,
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "재정지원(비R&D)"
+            }
+          }
+        },
+        {
+          "id": "L_i_head",
+          "type": "info",
+          "title": "문7-4. (문 7-2의 ③응답자) 27년 해외 책임보험 수요조사",
+          "text": "* 26년 책임보험은 국내 실증에 한해 지원되었으나, 차년도에는 해외 실증을 추진하는 기업을 대상으로 '해외 실증 책임보험' 지원을 검토 중에 있습니다. 원활한 보험 설계 및 예산 확보를 위해 아래 문항에 응답해 주시기 바랍니다. 본 조사는 단순 수요 파악용으로 보험료는 26년 대비 변경될 수 있음을 안내드립니다.",
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "책임보험"
+            }
+          }
+        },
+        {
+          "id": "L_i_region",
+          "type": "text",
+          "title": "문7-4. 실증지역",
+          "label": "실증지역",
+          "required": true,
+          "placeholder": "예시) 미국 사우스캐롤라이나 Clemson University 인근",
+          "card": "해외 실증 책임보험",
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "책임보험"
+            }
+          }
+        },
+        {
+          "id": "L_i_vehicle",
+          "type": "text",
+          "title": "문7-4. 대상차량",
+          "label": "대상차량",
+          "required": true,
+          "placeholder": "예시) 수요특화 모듈형 LSV 시제품",
+          "card": "해외 실증 책임보험",
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "책임보험"
+            }
+          }
+        },
+        {
+          "id": "L_i_vtype",
+          "type": "text",
+          "title": "문7-4. 차량유형",
+          "label": "차량유형",
+          "required": true,
+          "placeholder": "예시) 교통약자용, 캠핑용, 관광용, 레저용",
+          "card": "해외 실증 책임보험",
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "책임보험"
+            }
+          }
+        },
+        {
+          "id": "L_i_qty",
+          "type": "text",
+          "title": "문7-4. 실증수량",
+          "label": "실증수량",
+          "required": true,
+          "placeholder": "예시) 5대",
+          "card": "해외 실증 책임보험",
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "책임보험"
+            }
+          }
+        },
+        {
+          "id": "L_i_amount",
+          "type": "text",
+          "title": "문7-4. 실증대상금액",
+          "label": "실증대상금액",
+          "required": true,
+          "placeholder": "예시) 3억/대",
+          "card": "해외 실증 책임보험",
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "책임보험"
+            }
+          }
+        },
+        {
+          "id": "L_i_period",
+          "type": "text",
+          "title": "문7-4. 실증기간",
+          "label": "실증기간",
+          "required": true,
+          "placeholder": "예시) 2027. 09. 01. ~ 2027. 12. 31.",
+          "card": "해외 실증 책임보험",
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "책임보험"
+            }
+          }
+        },
+        {
+          "id": "L_i_insurer",
+          "type": "text",
+          "title": "문7-4. 선호보험사",
+          "label": "선호보험사",
+          "required": false,
+          "placeholder": "예시) DB, 메리츠 등",
+          "card": "해외 실증 책임보험",
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "책임보험"
+            }
+          }
+        },
+        {
+          "id": "L_i_request",
+          "type": "text",
+          "title": "문7-4. 기타요청사항",
+          "label": "기타요청사항",
+          "required": false,
+          "placeholder": "예시) 국내, 해외 실증 책임보험 2개 모두 요청",
+          "card": "해외 실증 책임보험",
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "책임보험"
+            }
+          }
+        },
+        {
+          "id": "L_i_trip",
+          "type": "text",
+          "title": "문7-4. 실증, 인증을 위한 해외 출장 예정조사",
+          "label": "실증, 인증을 위한 해외 출장 예정조사",
+          "required": false,
+          "placeholder": "예시) 27. 09. 해외 실증을 위한 출국, 미국 사우스캐롤라이나 ○○○ 책임 외 3명",
+          "card": "해외 실증 책임보험",
+          "showIf": {
+            "q": "L_intent",
+            "in": [
+              "의향이 있다",
+              "매우 의향이 있다"
+            ],
+            "and": {
+              "q": "L_yes_biz",
+              "has": "책임보험"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "opinion",
+      "major": "F",
+      "title": "애로사항 및 건의사항",
+      "help": "",
+      "items": [
+        {
+          "id": "L_f8_head",
+          "type": "info",
+          "title": "문8. 규제개선을 위한 목적형 상부모듈의 실증 범위에 대하여 선택해 주십시오.",
+          "text": "신속한 실증 추진 및 조기 규제개선을 위한 2027년 재정지원(비R&D) 사업의 실증대상 조정에 대한 귀사의 의견을 작성해 주십시오.\n※ 관계부처(국토교통부, 중소벤처기업부 등)와의 규제개선 협의 과정에서 다양한 목적형 상부 모듈의 실증보다는 규제개선에 필요한 핵심 실증대상에 집중하여 신속하게 실증을 추진할 필요성이 제기됨에 따라, 차년도 사업 목표 조정을 위한 의견을 수렴하고자 합니다.",
+          "image": "f8-modules.jpg",
+          "imageAlt": "미완성 자동차(공유 플랫폼) 하나에 상부 모듈 1~4를 바꿔 얹어 LSV 완성차 1~4를 만드는 모듈형 LSV 구성도"
+        },
+        {
+          "id": "L_f8",
+          "type": "grid",
+          "title": "문8. 세부 실증대상별 실증 필요 여부",
+          "label": "세부 실증대상",
+          "required": true,
+          "rows": [
+            "가. 교통약자용 LSV",
+            "나. 캠핑용 LSV",
+            "다. 관광용 LSV",
+            "라. 레저용 LSV",
+            "마. 기타"
+          ],
+          "columns": [
+            "실증필요",
+            "실증 불필요"
+          ],
+          "optionalRows": [
+            4
+          ],
+          "otherRow": {
+            "index": 4,
+            "id": "L_f8_etc"
+          },
+          "reasons": [
+            "L_f8_r1",
+            "L_f8_r2",
+            "L_f8_r3",
+            "L_f8_r4",
+            "L_f8_r5"
+          ]
+        },
+        {
+          "id": "L_f8_etc",
+          "type": "text",
+          "title": "문8. 마. 기타 실증대상",
+          "label": "기타 실증대상",
+          "inline": true,
+          "placeholder": "기타 실증대상을 입력"
+        },
+        {
+          "id": "L_f8_r1",
+          "type": "text",
+          "title": "문8. 가. 교통약자용 LSV 판단사유",
+          "label": "판단사유",
+          "inline": true
+        },
+        {
+          "id": "L_f8_r2",
+          "type": "text",
+          "title": "문8. 나. 캠핑용 LSV 판단사유",
+          "label": "판단사유",
+          "inline": true
+        },
+        {
+          "id": "L_f8_r3",
+          "type": "text",
+          "title": "문8. 다. 관광용 LSV 판단사유",
+          "label": "판단사유",
+          "inline": true
+        },
+        {
+          "id": "L_f8_r4",
+          "type": "text",
+          "title": "문8. 라. 레저용 LSV 판단사유",
+          "label": "판단사유",
+          "inline": true
+        },
+        {
+          "id": "L_f8_r5",
+          "type": "text",
+          "title": "문8. 마. 기타 판단사유",
+          "label": "판단사유",
+          "inline": true
+        },
+        {
+          "id": "L_pain_1",
+          "type": "list",
+          "title": "문9. 사업 수행 중 애로사항 1순위",
+          "required": true,
+          "rank": "pain",
+          "help": "본 사업 수행 과정에서 겪은 애로사항을 순위별로 2가지 이내에서 선택해 주십시오.",
+          "choices": [
+            "실증 인프라 및 현장 운영상의 제약",
+            "행정 절차 및 서류 관리 부담 과다",
+            "사업비(예산) 부족 및 전문 인력 확보 난항",
+            "실증 이후 사업화·판로 개척 및 연계 지원 미흡",
+            "안전성 검증 및 시험·인증 절차의 어려움",
+            "기타"
+          ]
+        },
+        {
+          "id": "L_pain_2",
+          "type": "list",
+          "title": "문9. 사업 수행 중 애로사항 2순위",
+          "required": false,
+          "rank": "pain",
+          "help": "2순위가 없으면 비워 두셔도 됩니다.",
+          "choices": [
+            "실증 인프라 및 현장 운영상의 제약",
+            "행정 절차 및 서류 관리 부담 과다",
+            "사업비(예산) 부족 및 전문 인력 확보 난항",
+            "실증 이후 사업화·판로 개척 및 연계 지원 미흡",
+            "안전성 검증 및 시험·인증 절차의 어려움",
+            "기타"
+          ]
+        },
+        {
+          "id": "L_pain_other",
+          "type": "text",
+          "title": "문9. 기타 애로사항",
+          "required": true,
+          "help": "기타를 선택하신 경우 내용을 입력해 주십시오.",
+          "showIf": {
+            "any": [
+              "L_pain_1",
+              "L_pain_2"
+            ],
+            "in": [
+              "기타"
+            ]
+          }
+        },
+        {
+          "id": "L_r_head",
+          "type": "info",
+          "title": "문10. 향후 필요한 지원 분야 및 규제 개선 사항이 있으시면 자유롭게 작성해 주십시오.",
+          "text": "(실증 결과를 바탕으로 개정이 필요하다고 판단되는 기준, 규정 등이 있으면 구체적으로 작성해주세요)"
+        },
+        {
+          "id": "L_r1_law",
+          "type": "paragraph",
+          "title": "문10. 1 대상 법령·규정명",
+          "label": "대상 법령·규정명",
+          "card": "1",
+          "placeholder": "예시) 자동차oo관리법 제 o조",
+          "more": "L_r"
+        },
+        {
+          "id": "L_r1_issue",
+          "type": "paragraph",
+          "title": "문10. 1 현행 규제의 문제점 (실증 중 확인된 한계)",
+          "label": "현행 규제의 문제점 (실증 중 확인된 한계)",
+          "card": "1",
+          "placeholder": "예시) 시속 25km/h 이상 주행 불가로 특정 도로 진입 제한",
+          "more": "L_r"
+        },
+        {
+          "id": "L_r1_fix",
+          "type": "paragraph",
+          "title": "문10. 1 개선 건의 내용 (완화·신설 등)",
+          "label": "개선 건의 내용 (완화·신설 등)",
+          "card": "1",
+          "placeholder": "예시) 실증 데이터 기반 안전성 확보 시 OOO 허용 등",
+          "more": "L_r"
+        },
+        {
+          "id": "L_r2_law",
+          "type": "paragraph",
+          "title": "문10. 2 대상 법령·규정명",
+          "label": "대상 법령·규정명",
+          "card": "2",
+          "more": "L_r"
+        },
+        {
+          "id": "L_r2_issue",
+          "type": "paragraph",
+          "title": "문10. 2 현행 규제의 문제점 (실증 중 확인된 한계)",
+          "label": "현행 규제의 문제점 (실증 중 확인된 한계)",
+          "card": "2",
+          "more": "L_r"
+        },
+        {
+          "id": "L_r2_fix",
+          "type": "paragraph",
+          "title": "문10. 2 개선 건의 내용 (완화·신설 등)",
+          "label": "개선 건의 내용 (완화·신설 등)",
+          "card": "2",
+          "more": "L_r"
+        },
+        {
+          "id": "L_r3_law",
+          "type": "paragraph",
+          "title": "문10. 3 대상 법령·규정명",
+          "label": "대상 법령·규정명",
+          "card": "3",
+          "more": "L_r"
+        },
+        {
+          "id": "L_r3_issue",
+          "type": "paragraph",
+          "title": "문10. 3 현행 규제의 문제점 (실증 중 확인된 한계)",
+          "label": "현행 규제의 문제점 (실증 중 확인된 한계)",
+          "card": "3",
+          "more": "L_r"
+        },
+        {
+          "id": "L_r3_fix",
+          "type": "paragraph",
+          "title": "문10. 3 개선 건의 내용 (완화·신설 등)",
+          "label": "개선 건의 내용 (완화·신설 등)",
+          "card": "3",
+          "more": "L_r"
+        },
+        {
+          "id": "L_r4_law",
+          "type": "paragraph",
+          "title": "문10. 4 대상 법령·규정명",
+          "label": "대상 법령·규정명",
+          "card": "4",
+          "more": "L_r"
+        },
+        {
+          "id": "L_r4_issue",
+          "type": "paragraph",
+          "title": "문10. 4 현행 규제의 문제점 (실증 중 확인된 한계)",
+          "label": "현행 규제의 문제점 (실증 중 확인된 한계)",
+          "card": "4",
+          "more": "L_r"
+        },
+        {
+          "id": "L_r4_fix",
+          "type": "paragraph",
+          "title": "문10. 4 개선 건의 내용 (완화·신설 등)",
+          "label": "개선 건의 내용 (완화·신설 등)",
+          "card": "4",
+          "more": "L_r"
+        },
+        {
+          "id": "L_r5_law",
+          "type": "paragraph",
+          "title": "문10. 5 대상 법령·규정명",
+          "label": "대상 법령·규정명",
+          "card": "5",
+          "more": "L_r"
+        },
+        {
+          "id": "L_r5_issue",
+          "type": "paragraph",
+          "title": "문10. 5 현행 규제의 문제점 (실증 중 확인된 한계)",
+          "label": "현행 규제의 문제점 (실증 중 확인된 한계)",
+          "card": "5",
+          "more": "L_r"
+        },
+        {
+          "id": "L_r5_fix",
+          "type": "paragraph",
+          "title": "문10. 5 개선 건의 내용 (완화·신설 등)",
+          "label": "개선 건의 내용 (완화·신설 등)",
+          "card": "5",
+          "more": "L_r"
+        },
+        {
+          "id": "L_opinion",
+          "type": "paragraph",
+          "title": "문11. 본 사업과 관련하여 기타 건의사항이 있으시면 자유롭게 작성해 주십시오."
+        }
+      ]
+    }
+  ]
+}

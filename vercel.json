@@ -2,96 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
-      "source": "/gbtp/",
-      "destination": "/GBTP/",
-      "permanent": false
-    },
-    {
-      "source": "/Gbtp/",
-      "destination": "/GBTP/",
-      "permanent": false
-    },
-    {
-      "source": "/gbtp/:path*",
-      "destination": "/GBTP/:path*",
-      "permanent": false
-    },
-    {
-      "source": "/gbtp",
-      "destination": "/GBTP/",
-      "permanent": false
-    },
-    {
-      "source": "/Gbtp/:path*",
-      "destination": "/GBTP/:path*",
-      "permanent": false
-    },
-    {
-      "source": "/Gbtp",
-      "destination": "/GBTP/",
-      "permanent": false
-    },
-    {
-      "source": "/gbtp-gj/",
-      "destination": "/GBTP-GJ/",
-      "permanent": false
-    },
-    {
-      "source": "/gbtp-gj/:path*",
-      "destination": "/GBTP-GJ/:path*",
-      "permanent": false
-    },
-    {
-      "source": "/gbtp-gj",
-      "destination": "/GBTP-GJ/",
-      "permanent": false
-    },
-    {
-      "source": "/Gbtp-gj/",
-      "destination": "/GBTP-GJ/",
-      "permanent": false
-    },
-    {
-      "source": "/Gbtp-gj/:path*",
-      "destination": "/GBTP-GJ/:path*",
-      "permanent": false
-    },
-    {
-      "source": "/Gbtp-gj",
-      "destination": "/GBTP-GJ/",
-      "permanent": false
-    },
-    {
-      "source": "/GBTP-gj/",
-      "destination": "/GBTP-GJ/",
-      "permanent": false
-    },
-    {
-      "source": "/GBTP-gj/:path*",
-      "destination": "/GBTP-GJ/:path*",
-      "permanent": false
-    },
-    {
-      "source": "/GBTP-gj",
-      "destination": "/GBTP-GJ/",
-      "permanent": false
-    },
-    {
-      "source": "/gbtp-GJ/",
-      "destination": "/GBTP-GJ/",
-      "permanent": false
-    },
-    {
-      "source": "/gbtp-GJ/:path*",
-      "destination": "/GBTP-GJ/:path*",
-      "permanent": false
-    },
-    {
-      "source": "/gbtp-GJ",
-      "destination": "/GBTP-GJ/",
-      "permanent": false
-    },
-    {
       "source": "/nuami-FGI/consent/",
       "destination": "/NUAMI-FGI/consent/",
       "permanent": false
@@ -182,38 +92,48 @@
       "permanent": false
     },
     {
-      "source": "/sodam/",
-      "destination": "/SODAM/",
-      "permanent": false
-    },
-    {
-      "source": "/sodam/:path*",
-      "destination": "/SODAM/:path*",
-      "permanent": false
-    },
-    {
-      "source": "/sodam",
-      "destination": "/SODAM/",
-      "permanent": false
-    },
-    {
-      "source": "/Sodam/",
-      "destination": "/SODAM/",
-      "permanent": false
-    },
-    {
-      "source": "/Sodam/:path*",
-      "destination": "/SODAM/:path*",
-      "permanent": false
-    },
-    {
-      "source": "/Sodam",
-      "destination": "/SODAM/",
-      "permanent": false
-    },
-    {
       "source": "/blog",
       "destination": "/blog.html",
+      "permanent": false
+    },
+    {
+      "source": "/((?!GBTP-LSV)[gG][bB][tT][pP]-[lL][sS][vV])",
+      "destination": "/GBTP-LSV/",
+      "permanent": false
+    },
+    {
+      "source": "/((?!GBTP-GJ)[gG][bB][tT][pP]-[gG][jJ])/(.*)",
+      "destination": "/GBTP-GJ/$2",
+      "permanent": false
+    },
+    {
+      "source": "/((?!GBTP-GJ)[gG][bB][tT][pP]-[gG][jJ])",
+      "destination": "/GBTP-GJ/",
+      "permanent": false
+    },
+    {
+      "source": "/((?!SODAM)[sS][oO][dD][aA][mM])/(.*)",
+      "destination": "/SODAM/$2",
+      "permanent": false
+    },
+    {
+      "source": "/((?!SODAM)[sS][oO][dD][aA][mM])",
+      "destination": "/SODAM/",
+      "permanent": false
+    },
+    {
+      "source": "/((?!GBTP)[gG][bB][tT][pP])/(.*)",
+      "destination": "/GBTP/$2",
+      "permanent": false
+    },
+    {
+      "source": "/((?!GBTP)[gG][bB][tT][pP])",
+      "destination": "/GBTP/",
+      "permanent": false
+    },
+    {
+      "source": "/((?!GBTP-LSV)[gG][bB][tT][pP]-[lL][sS][vV])/(.*)",
+      "destination": "/GBTP-LSV/$2",
       "permanent": false
     }
   ],
@@ -273,6 +193,14 @@
     {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
+    },
+    {
+      "source": "/GBTP-LSV",
+      "destination": "/GBTP-LSV/index.html"
+    },
+    {
+      "source": "/GBTP-LSV/",
+      "destination": "/GBTP-LSV/index.html"
     }
   ],
   "headers": [
@@ -639,11 +567,99 @@
           "value": "private, no-store"
         }
       ]
+    },
+    {
+      "source": "/GBTP-LSV",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/GBTP-LSV/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/GBTP-LSV/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/api/gbtp-lsv-survey",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
     }
   ],
   "crons": [
     {
       "path": "/api/sodam-survey",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/gbtp-lsv-survey",
       "schedule": "0 0 * * *"
     }
   ],
@@ -686,6 +702,12 @@
     },
     "api/nuami-fgi-consent.mjs": {
       "maxDuration": 60
+    },
+    "api/gbtp-lsv-survey.mjs": {
+      "maxDuration": 60,
+      "regions": [
+        "icn1"
+      ]
     }
   }
 }
