@@ -1211,7 +1211,8 @@
             "L_f8_r3",
             "L_f8_r4",
             "L_f8_r5"
-          ]
+          ],
+          "clearable": true
         },
         {
           "id": "L_f8_etc",
