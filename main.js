@@ -27,6 +27,43 @@
   }, true);
 })();
 
+/* =================== 네이버 검색광고 전환 추적 (프리미엄 로그분석) =================== */
+// 공개 페이지마다 wcslog.js 를 1회 로드해 inflow() + wcs_do() 로 조회를 남긴다(정적 사이트라 페이지당 1회).
+// 전환은 구 스크립트(wcs.cnv) 방식 — 신 스크립트(wcs.trans)를 같은 인증키로 섞으면 같은 유형의
+// cnv 전환이 영구히 걸러진다(네이버 공식 안내). 관리자 비공개 글 미리보기는 통계에서 뺀다.
+(function(){
+  if (/[?&]preview=1(&|$)/.test(location.search)) return;
+  if (!window.wcs_add) window.wcs_add = {};
+  window.wcs_add['wa'] = 's_2f750d6face2';
+  if (!window._nasa) window._nasa = {};
+  var pending = [];
+  function ready(){ return !!(window.wcs && window.wcs_do); }
+  function sendConversion(type){
+    // 같은 화면·같은 유입에서 반복 전송하면 wcs.cnv 가 빈 값을 준다 — 그때는 조회가 중복되지 않게 보내지 않는다.
+    var cnv = wcs.cnv(type, '1');
+    if (!cnv) return;
+    _nasa['cnv'] = cnv;
+    wcs_do(_nasa);
+    delete _nasa['cnv'];
+  }
+  // 문의 접수 완료 등 전환 시점에 페이지 코드가 호출한다. 유형: 4 = 신청·문의(잠재고객)
+  window.naverConversion = function(type){
+    try { if (ready()) sendConversion(type); else pending.push(type); } catch (e) {}
+  };
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = '//wcs.naver.net/wcslog.js';
+  s.onload = function(){
+    try {
+      if (!ready()) return;
+      wcs.inflow();
+      wcs_do();
+      while (pending.length) sendConversion(pending.shift());
+    } catch (e) {}
+  };
+  document.head.appendChild(s);
+})();
+
 /* =================== Custom cursor =================== */
 (function(){
   const c = document.querySelector('.cursor');

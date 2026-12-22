@@ -688,6 +688,8 @@ document.querySelectorAll('.vision-card').forEach(card=>{
     try{
       const res = await fetch(form.action, {method:'POST', body:new FormData(form), headers:{Accept:'application/json'}});
       if(res.ok){
+        // 네이버 검색광고 전환: 문의 접수 완료 (main.js)
+        if (typeof window.naverConversion === 'function') window.naverConversion('4');
         success.classList.add('show');
         setTimeout(()=>{ success.classList.remove('show'); form.reset(); }, 3500);
       } else {
