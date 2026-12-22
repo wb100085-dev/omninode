@@ -4,7 +4,11 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const asset = f => window.SURVEY_ASSETS?.[f] || (window.SURVEY_ASSET_BASE || 'assets/') + f;
 const NUM = ['①', '②', '③', '④', '⑤', '⑥'];
 let survey = null, answers = {}, page = -1, errors = [], busy = false, finished = false, requestId = '', notice = '';
-let preview = !window.SURVEY_API_ENDPOINT;
+// preview: 서버 주소가 없는 디자인 확인용 파일(미리보기.html)에서만 true. closed: 서버가 접수 중지라고 분명히 답했을 때만 true.
+// 상태 확인이 늦거나 실패해도 접수 화면으로 두고, 제출은 항상 서버로 보냅니다(응답이 조용히 버려지지 않게).
+const preview = !window.SURVEY_API_ENDPOINT;
+let closed = false;
+const closedNote = () => closed ? '<div class="preview-note" role="status">지금은 응답을 받지 않습니다. 문의: ㈜옴니노드 <a href="mailto:hys@omninode.kr">hys@omninode.kr</a></div>' : '';
 let files = [], uploadMsg = {}, busyText = ''; // 증빙자료: { file, done, q, name } (브라우저 메모리에만 두고 제출할 때 올립니다). 성과 항목마다 따로 고르고, 개수·용량 한도는 전체 합계입니다.
 const sizeText = n => n >= 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB';
 
@@ -206,7 +210,7 @@ function scrollToError(id) {
 }
 function landing() {
   survey = window.SURVEY_BOOT.survey; page = -1; $('#home').hidden = true;
-  $('#main').innerHTML = `<section class="landing"><div class="landing-hero"><div class="intro-heading"><div class="eyebrow">경북 수요특화 모듈형<br>LSV 글로벌 혁신 규제자유특구</div><h1>특구사업 수행결과<br>만족도 조사</h1><p>특구사업자의 사업 참여 만족도, 애로사항 및 개선 요구사항을 조사·분석하여<br>향후 사업 운영 및 기업지원 프로그램 개선을 위한 기초자료로 활용하기 위해<br>조사를 진행하고 있습니다.</p><button class="btn primary start-btn" id="startSurvey">설문 시작하기 <span aria-hidden="true">→</span></button></div><figure class="hero-figure"><img class="hero-photo" src="${asset('hero-lsv-cart.jpg')}" alt="주택가 도로를 달리는 흰색·연두색 저속 전기차(LSV)에 운전자와 노부부가 타고 있는 모습"></figure></div>${preview ? '<div class="preview-note">디자인 미리보기입니다. 이 화면에서는 실제 응답을 저장하지 않습니다.</div>' : ''}</section>`;
+  $('#main').innerHTML = `<section class="landing"><div class="landing-hero"><div class="intro-heading"><div class="eyebrow">경북 수요특화 모듈형<br>LSV 글로벌 혁신 규제자유특구</div><h1>특구사업 수행결과<br>만족도 조사</h1><p>특구사업자의 사업 참여 만족도, 애로사항 및 개선 요구사항을 조사·분석하여<br>향후 사업 운영 및 기업지원 프로그램 개선을 위한 기초자료로 활용하기 위해<br>조사를 진행하고 있습니다.</p><button class="btn primary start-btn" id="startSurvey" ${closed ? 'disabled' : ''}>설문 시작하기 <span aria-hidden="true">→</span></button></div><figure class="hero-figure"><img class="hero-photo" src="${asset('hero-lsv-cart.jpg')}" alt="주택가 도로를 달리는 흰색·연두색 저속 전기차(LSV)에 운전자와 노부부가 타고 있는 모습"></figure></div>${preview ? '<div class="preview-note">디자인 미리보기입니다. 이 화면에서는 실제 응답을 저장하지 않습니다.</div>' : ''}${closedNote()}</section>`;
 }
 function reviewText(q, v) {
   if (q.type === 'grid') return q.rows.map((r, k) => `${r.replace(/^\d+\)\s*/, '')} ${v[k] || '-'}${q.reasons?.[k] && answers[q.reasons[k]] ? ' (사유: ' + answers[q.reasons[k]] + ')' : ''}${q.otherRow?.index === k && answers[q.otherRow.id] ? ' [' + answers[q.otherRow.id] + ']' : ''}`).join(' · ');
@@ -233,7 +237,7 @@ function render() {
   else content = '<div class="section-body">' + renderItems(visibleQuestions(survey, m, answers)) + '</div>';
   const banner = m !== 'intro' && m !== 'review' ? `<span class="sec-code" aria-hidden="true">${({ E2: 'E' })[m] || m.slice(0, 1)}</span>` : '';
   const help = m !== 'intro' && m !== 'review' ? sectionOf(m).help : '';
-  $('#main').innerHTML = `<div class="survey-shell"><aside class="sidebar"><p class="audience-tag">LSV 글로벌 혁신 규제자유특구</p><h2>귀사의 응답이<br>다음 지원을 만듭니다</h2><ol class="steps">${steps}</ol><div class="sidebar-note">위 단계를 누르면 해당 화면으로 이동합니다.<br>입력한 내용은 현재 창에서만 유지됩니다.<br><br>문의 ㈜옴니노드<br>hys@omninode.kr</div></aside><section class="panel"><div class="progress-meta"><span>${m === 'intro' ? '참여 전 확인' : m === 'review' ? '마지막 확인' : page + '. ' + esc(titleOf(m))}</span><span>${page + 1} / ${all.length}</span></div><div class="progress" role="progressbar" aria-label="설문 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round((page + 1) / all.length * 100)}"><div style="width:${(page + 1) / all.length * 100}%"></div></div><div class="section-head"><h1>${banner}${esc(titleOf(m))}</h1>${help ? paragraphs(help, true) : ''}</div>${errors.length ? '<div class="validation-summary" role="alert">아래 표시된 항목을 확인해 주십시오.</div>' : ''}${content}${notice ? `<div class="validation-summary" role="alert">${esc(notice)}</div>` : ''}${preview && m === 'review' ? '<div class="preview-note">미리보기에서는 제출해도 응답이 저장되지 않습니다.</div>' : ''}<div class="navigation"><button class="btn" id="previous" ${busy ? 'disabled' : ''}>${page ? '이전' : '처음 화면'}</button><span class="nav-note">${m === 'review' ? '제출 후에는 수정할 수 없습니다.' : ''}</span><button class="btn primary" id="next" ${busy ? 'disabled' : ''}>${busy ? (busyText || '제출 중…') : m === 'review' ? (preview ? '미리보기 완료' : '응답 제출하기') : '다음'} <span aria-hidden="true">→</span></button></div></section></div>`;
+  $('#main').innerHTML = `<div class="survey-shell"><aside class="sidebar"><p class="audience-tag">LSV 글로벌 혁신 규제자유특구</p><h2>귀사의 응답이<br>다음 지원을 만듭니다</h2><ol class="steps">${steps}</ol><div class="sidebar-note">위 단계를 누르면 해당 화면으로 이동합니다.<br>입력한 내용은 현재 창에서만 유지됩니다.<br><br>문의 ㈜옴니노드<br>hys@omninode.kr</div></aside><section class="panel"><div class="progress-meta"><span>${m === 'intro' ? '참여 전 확인' : m === 'review' ? '마지막 확인' : page + '. ' + esc(titleOf(m))}</span><span>${page + 1} / ${all.length}</span></div><div class="progress" role="progressbar" aria-label="설문 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round((page + 1) / all.length * 100)}"><div style="width:${(page + 1) / all.length * 100}%"></div></div><div class="section-head"><h1>${banner}${esc(titleOf(m))}</h1>${help ? paragraphs(help, true) : ''}</div>${errors.length ? '<div class="validation-summary" role="alert">아래 표시된 항목을 확인해 주십시오.</div>' : ''}${content}${notice ? `<div class="validation-summary" role="alert">${esc(notice)}</div>` : ''}${preview && m === 'review' ? '<div class="preview-note">미리보기에서는 제출해도 응답이 저장되지 않습니다.</div>' : ''}${m === 'review' ? closedNote() : ''}<div class="navigation"><button class="btn" id="previous" ${busy ? 'disabled' : ''}>${page ? '이전' : '처음 화면'}</button><span class="nav-note">${m === 'review' ? '제출 후에는 수정할 수 없습니다.' : ''}</span><button class="btn primary" id="next" ${busy ? 'disabled' : ''}>${busy ? (busyText || '제출 중…') : m === 'review' ? (preview ? '미리보기 완료' : '응답 제출하기') : '다음'} <span aria-hidden="true">→</span></button></div></section></div>`;
 }
 function start() { files = []; uploadMsg = {}; answers = {}; errors = []; notice = ''; page = 0; finished = false; requestId = Date.now() + '-' + crypto.randomUUID(); render(); window.scrollTo(0, 0); }
 function rerenderKeepScroll() { const y = window.scrollY; render(); window.scrollTo(0, y); }
@@ -348,9 +352,8 @@ window.addEventListener('beforeunload', e => { if (page >= 0 && !finished && Obj
 
 // 첫 화면은 정적 문항으로 바로 띄우고, 접수 가능 여부만 서버에서 다시 확인합니다.
 async function boot() {
-  if (!window.SURVEY_BOOT) window.SURVEY_BOOT = { survey: await (await fetch('survey.json')).json(), preview: true };
-  preview = window.SURVEY_BOOT.preview !== false || !window.SURVEY_API_ENDPOINT;
+  if (!window.SURVEY_BOOT) window.SURVEY_BOOT = { survey: await (await fetch('survey.json')).json() };
   landing();
-  if (window.SURVEY_API_ENDPOINT) callServer('getSurveyBoot').then(b => { if (!busy && !finished) { preview = b.preview === true; if (page < 0) landing(); } }).catch(() => {});
+  if (window.SURVEY_API_ENDPOINT) callServer('getSurveyBoot').then(b => { closed = b.preview === true; if (closed && page < 0) landing(); }).catch(() => {});
 }
 boot().catch(e => { $('#main').innerHTML = `<div class="main-error"><h1>설문을 불러오지 못했습니다.</h1><p>${esc(e.message)}</p><button class="btn" id="reloadSurvey">다시 불러오기</button></div>`; });
